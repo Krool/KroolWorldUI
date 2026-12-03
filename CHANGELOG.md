@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.3
+
+- **Skill XP:** each tile shows the skill's level at the right end of its XP bar. Tile Level used to be off by default and put the number over the icon's corner; it is now on, and this update turns it on once in existing settings too. Turn it off under Skill XP Bars in the F7 window.
+
 ## 0.18.2
 
 - **Compass:** it comes back by itself after an error. Before, one error turned it off until you logged out and in again, which looked like the compass vanishing at random. Now it is rebuilt a few seconds later, and the error is written to `BepInEx/LogOutput.log`. If the same error repeats four times in a row it stays off for the session.

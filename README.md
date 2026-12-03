@@ -21,7 +21,7 @@ All elements at once, using the F7 window's **Preview on HUD** setup view. In pl
 
 ![Day/night bar](https://raw.githubusercontent.com/Krool/KroolWorldUI/main/docs/screenshots/daynight.png)
 
-**Skill XP.** A tile per skill with an XP bar toward the next level.
+**Skill XP.** A tile per skill with its level and an XP bar toward the next one.
 
 ![Skill XP tiles](https://raw.githubusercontent.com/Krool/KroolWorldUI/main/docs/screenshots/skills.png)
 
@@ -68,6 +68,7 @@ All elements at once, using the F7 window's **Preview on HUD** setup view. In pl
 
 Earn XP and a tile for that skill appears at the bottom right, above the key hints.
 
+- The skill's level sits at the right end of the bar.
 - The dark part of the bar is where you started; the light part is what you've earned since.
 - Up to 4 tiles side by side. A tile fades after 3 seconds without XP.
 - A blue `+0.8% Swords` floats over your character. Can be set to level-ups only, or off.
@@ -289,7 +290,7 @@ Generated from the mod's code, so it matches the F7 window.
 | Max Bars | 4 | 1 to 10 | Most skills shown at once, fewer if they do not fit. Past this the oldest is replaced. |
 | Hidden Skills |  |  | Skills never shown, separated by commas: Run, Jump, Sneak. Names as the game shows them, or English names, which work in every language. |
 | Tile Size | 64 | 40 to 128 | Tile width in HUD pixels. A tile is a third taller than wide. Used when Style is Tiles. |
-| Tile Level | Off |  | The skill level in the tile's corner. Used when Style is Tiles. |
+| Tile Level | On |  | The skill level beside the bar. Used when Style is Tiles. |
 | Labels | Name And Level | Name And Level, Icon Only | Name And Level: the skill name and level on the bar. Icon Only: just the icon and bar. Used when Style is Rows. |
 | Show Gain Text | On |  | The XP gained since the bar appeared, as a percent of a level. Used when Style is Rows and Labels is Name And Level. |
 | Bar Width | 220 | 100 to 500 | Row width in HUD pixels. Used when Style is Rows. |
