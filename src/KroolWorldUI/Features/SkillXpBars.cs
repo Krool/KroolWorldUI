@@ -63,8 +63,8 @@ namespace KroolWorldUI.Features
             TileSize = config.Bind(Section, "TileSize", 64f,
                 ConfigText.Desc("Tile width in HUD pixels. A tile is a third taller than wide.",
                     new AcceptableValueRange<float>(40f, 128f), tiles, isTiles, "Style is Tiles"));
-            TileLevel = config.Bind(Section, "TileLevel", false,
-                ConfigText.Desc("The skill level in the tile's corner.", group: tiles, when: isTiles, whenText: "Style is Tiles"));
+            TileLevel = config.Bind(Section, "TileLevel", true,
+                ConfigText.Desc("The skill level beside the bar.", group: tiles, when: isTiles, whenText: "Style is Tiles"));
 
             const string rows = "Rows";
             System.Func<bool> isRows = () => Style.Value == BarStyle.Rows;
@@ -916,10 +916,15 @@ namespace KroolWorldUI.Features
                 UpdateContents(bar, bar.Skills, bar.Skill); // the level text differs between styles
         }
 
-        /// <summary>Tile: the icon fills the top square, the bar sits under it at the icon's width.</summary>
+        private static float TilePad(float w) => Mathf.Max(3f, Mathf.Round(w * 0.08f));
+
+        /// <summary>
+        /// Tile: the icon fills the top square, the bar sits under it at the icon's width, and the
+        /// level (when shown) at the bar's right end.
+        /// </summary>
         private static void LayoutTile(Bar bar, float w, float h, bool showLevel)
         {
-            float pad = Mathf.Max(3f, Mathf.Round(w * 0.08f));
+            float pad = TilePad(w);
             float iconSize = w - pad * 2f;
 
             var irt = bar.Icon.rectTransform;
@@ -938,13 +943,35 @@ namespace KroolWorldUI.Features
 
             bar.Name.gameObject.SetActive(false);
             bar.Level.gameObject.SetActive(showLevel);
-            bar.Level.alignment = TextAlignmentOptions.TopRight;
-            bar.Level.fontSize = Mathf.Clamp(Mathf.Round(w * 0.24f), 10f, 28f);
+            bar.Level.alignment = TextAlignmentOptions.Midline;
+            // Digits stand about 70% of the font size: this fills the bar's height.
+            bar.Level.fontSize = Mathf.Clamp(Mathf.Round(barHeight * 1.15f), 10f, 34f);
             var lrt = bar.Level.rectTransform;
-            lrt.anchorMin = new Vector2(0f, 1f);
-            lrt.anchorMax = new Vector2(1f, 1f);
-            lrt.offsetMin = new Vector2(pad, -(pad + iconSize));
-            lrt.offsetMax = new Vector2(-pad - 1f, -pad + 1f);
+            lrt.anchorMin = lrt.anchorMax = new Vector2(1f, 0f);
+            lrt.pivot = new Vector2(1f, 0f);
+            lrt.anchoredPosition = new Vector2(-pad, pad);
+            lrt.sizeDelta = new Vector2(0f, barHeight); // width from FitTileLevel
+            FitTileLevel(bar);
+        }
+
+        /// <summary>
+        /// Tile: the bar gives up room on its right for the level, at least two digits wide so the
+        /// bar does not shrink when the skill reaches 10.
+        /// </summary>
+        private static void FitTileLevel(Bar bar)
+        {
+            if (bar.Style != SkillXpBars.BarStyle.Tiles)
+                return;
+            float pad = TilePad(bar.Width);
+            float room = 0f;
+            if (bar.Level.gameObject.activeSelf)
+            {
+                float slot = Mathf.Ceil(Mathf.Max(bar.Level.GetPreferredValues("88").x, bar.Level.preferredWidth));
+                var lrt = bar.Level.rectTransform;
+                lrt.sizeDelta = new Vector2(slot, lrt.sizeDelta.y);
+                room = slot + Mathf.Max(2f, Mathf.Round(pad * 0.6f));
+            }
+            bar.Track.offsetMax = new Vector2(-pad - room, bar.Track.offsetMax.y);
         }
 
         /// <summary>Row: icon on the left, the bar filling the rest, name and level on top of it.</summary>
@@ -1030,7 +1057,8 @@ namespace KroolWorldUI.Features
             bar.Name.text = SkillXpBars.SkillName(type);
             int bonus = Mathf.RoundToInt(total - level);
             string levelText = ((int)level).ToString();
-            if (bonus != 0)
+            // Beside a tile's bar there is room for the level only; rows add the gear and food bonus.
+            if (bonus != 0 && bar.Style == SkillXpBars.BarStyle.Rows)
                 levelText += $"<size=80%><color=#9fd27a>{(bonus > 0 ? "+" : "")}{bonus}</color></size>";
             if (SkillXpBars.ShowGainText.Value && bar.Style == SkillXpBars.BarStyle.Rows)
             {
@@ -1042,6 +1070,7 @@ namespace KroolWorldUI.Features
             {
                 bar.Level.text = levelText;
                 FitName(bar);
+                FitTileLevel(bar);
             }
         }
 

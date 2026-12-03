@@ -26,9 +26,10 @@ namespace KroolWorldUI
         /// <summary>
         /// Bumped when a migration is added below. Version 1 is 0.14.0: Compass Offset Y changed
         /// direction (+ is up everywhere now). Version 2 is 0.16.1: Build Support went from off by
-        /// default (0.16.0, while it was tested) to on.
+        /// default (0.16.0, while it was tested) to on. Version 3 is 0.18.3: the skill tile's level
+        /// moved from the icon's corner to beside the bar and went from off by default to on.
         /// </summary>
-        private const int CurrentConfigVersion = 2;
+        private const int CurrentConfigVersion = 3;
 
         internal static void BindConfig(ConfigFile config)
         {
@@ -76,6 +77,12 @@ namespace KroolWorldUI
                 // 0.16.0 shipped Build Support off by default and saved that "false" in every config.
                 // It is on by default now, so turn it on once; turning it off afterwards sticks.
                 Features.BuildSupport.Enabled.Value = true;
+            }
+            if (from < 3)
+            {
+                // Tile Level was off by default until 0.18.2, so every config saved "false". It is on
+                // by default now that it sits beside the bar, so turn it on once.
+                Features.SkillXpBars.TileLevel.Value = true;
             }
             ConfigVersion.Value = CurrentConfigVersion;
         }
