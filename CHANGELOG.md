@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.0
+
+- **Buff reminders (new, on by default):** when your Forsaken power or a mead has 30 seconds left, a row in the food reminder's box shows its icon and name and counts down until it ends. The game won't let you drink a mead again while its effect lasts, so 0:00 is when you can drink the next one. Also covers a Forsaken power a friend used near you. A falling chime marks it apart from the food chime. Settings under Buff Reminder in the F7 window: which buffs, how many seconds before, and the sound.
+
 ## 0.18.3
 
 - **Skill XP:** each tile shows the skill's level at the right end of its XP bar. Tile Level used to be off by default and put the number over the icon's corner; it is now on, and this update turns it on once in existing settings too. Turn it off under Skill XP Bars in the F7 window.

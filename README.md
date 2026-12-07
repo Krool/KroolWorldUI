@@ -1,6 +1,6 @@
 ![Krool World UI](https://raw.githubusercontent.com/Krool/KroolWorldUI/main/docs/banner.png)
 
-Quality-of-life HUD additions for Valheim: a stats window with your resistances and what adds to each stat, death and boss fight recaps, skill XP, carry weight, build materials, building support, crafting tabs, food timers, a compass, a day/night bar, and a few countdowns the game doesn't show.
+Quality-of-life HUD additions for Valheim: a stats window with your resistances and what adds to each stat, death and boss fight recaps, skill XP, carry weight, build materials, building support, crafting tabs, food and mead timers, a compass, a day/night bar, and a few countdowns the game doesn't show.
 
 - No new items, mechanics or balance changes.
 - Every feature can be switched off or adjusted in game with **F7**, or from the pause menu.
@@ -48,6 +48,7 @@ All elements at once, using the F7 window's **Preview on HUD** setup view. In pl
 | Crafting tabs | Weapons, armor, tools, ammo, food and materials tabs on every crafting station, and a sort order |
 | Food decay | Shows how much max health, stamina and eitr your food has lost as it wears off |
 | Food reminders | Running out, no food, and optionally "can eat again" (off by default) |
+| Buff reminders | A countdown when your Forsaken power or a mead has 30 seconds left |
 | Compass | Heading, friends, pins and pings at the top of the screen |
 | Buff icons | Buff icons at 90% size, wrapped before they reach the compass |
 | Day/night bar | Day and night above the minimap, with time to dusk or dawn |
@@ -144,6 +145,15 @@ A toast at the top of the screen with the food's icon, name and time left.
 
 - Each reminder shows once per food and fades after 6 seconds.
 - A soft chime with each, which can be turned down or off.
+
+## Buff reminders
+
+The same toast, for buffs: when your Forsaken power or a mead has 30 seconds left (adjustable), a row with its icon and name counts down until it ends.
+
+- The game won't let you drink a mead again while its effect lasts, so the row reaching 0:00 is your cue to drink the next one.
+- Covers a Forsaken power a friend used near you, too.
+- Meads means anything you eat or drink for a buff of a minute or more, modded drinks included. Healing, stamina and eitr meads don't count: their icon stays up after the effect as a cooldown, not a buff.
+- A falling chime, so you can tell it from the food reminder by ear. Both can be turned off.
 
 ## Compass
 
@@ -360,6 +370,17 @@ Generated from the mod's code, so it matches the F7 window.
 | Opacity | 1 | 0.2 to 1 | 1 is solid; lower shows the game through it. |
 | Anchor X | 0.5 | 0 to 1 | Center of the box. 0 is the left of the screen, 1 the right. |
 | Anchor Y | 0.84 | 0 to 1 | Top of the box. 0 is the bottom of the screen, 1 the top. Moves down by itself to clear the raid banner. |
+
+**Buff Reminder**
+
+| Setting | Default | Range or choices | What it does |
+|---|---|---|---|
+| Enabled | On |  | Remind when the Forsaken power or a mead is about to run out. Shows in the food reminder's box; place and size it under Food Reminder. |
+| Forsaken Power | On |  | The boss power, yours or one a friend used near you. |
+| Meads | On |  | Meads, and anything else you eat or drink for a buff of a minute or more. |
+| Threshold Seconds | 30 | 10 to 120 | Seconds left when the reminder appears. It counts down until the buff ends. |
+| Sound | On |  | A soft falling chime with each reminder. |
+| Sound Volume | 0.35 | 0.05 to 1 | Chime volume, on top of the game's own volume. Used when Sound is on. |
 
 **Build Materials**
 
