@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Lodziņa centrs. 0 ir ekrāna kreisā mala, 1 labā.
 s_FoodReminder_AnchorY = Enkurs Y
 s_FoodReminder_AnchorY_d = Lodziņa augša. 0 ir ekrāna apakša, 1 augša. Pats pārvietojas zemāk, lai neaizsegtu uzbrukuma uzrakstu.
 
+# Buff Reminder
+sec_BuffReminder = Efektu atgādinājumi
+s_BuffReminder_Enabled = Ieslēgts
+s_BuffReminder_Enabled_d = Atgādina, kad bosa spēks vai medalus drīz beigsies. Rādās ēdiena atgādinājumu lodziņā; vietu un izmēru iestata sadaļā “Ēdiena atgādinājumi”.
+s_BuffReminder_ForsakenPower = Bosa spēks
+s_BuffReminder_ForsakenPower_d = Bosa spēks: tavs vai tas, ko draugs izmantoja tev blakus.
+s_BuffReminder_Meads = Medalus
+s_BuffReminder_Meads_d = Medalus un viss cits, ko ēd vai dzer efektam, kas ilgst minūti vai ilgāk.
+s_BuffReminder_ThresholdSeconds = Slieksnis (s)
+s_BuffReminder_ThresholdSeconds_d = Atlikušās sekundes, kad parādās atgādinājums. Tas skaita līdz efekta beigām.
+s_BuffReminder_Sound = Skaņa
+s_BuffReminder_Sound_d = Kluss krītošs zvana signāls ar katru atgādinājumu.
+s_BuffReminder_SoundVolume = Skaņas skaļums
+s_BuffReminder_SoundVolume_d = Zvana signāla skaļums, papildus spēles skaļumam.
+s_BuffReminder_SoundVolume_w = Darbojas, ja ieslēgts: Skaņa.
+
 # Build Materials
 sec_BuildMaterials = Būvmateriāli
 s_BuildMaterials_Enabled = Ieslēgts

@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = ყუთის ცენტრი. 0 ეკრან
 s_FoodReminder_AnchorY = ანკერი Y
 s_FoodReminder_AnchorY_d = ყუთის ზედა კიდე. 0 ეკრანის ქვედა კიდეა, 1 ზედა. თავად ჩამოიწევს, რომ თავდასხმის ბანერს არ გადაფაროს.
 
+# Buff Reminder
+sec_BuffReminder = ბაფის შეხსენება
+s_BuffReminder_Enabled = ჩართული
+s_BuffReminder_Enabled_d = შეგახსენებს, როცა ბოსის ძალა ან თაფლუჭი მთავრდება. ჩანს საჭმლის შეხსენების ველში; ადგილი და ზომა „საჭმლის შეხსენება“-ში დააყენე.
+s_BuffReminder_ForsakenPower = ბოსის ძალა
+s_BuffReminder_ForsakenPower_d = ბოსის ძალა, შენი ან ის, რომელიც მეგობარმა შენთან ახლოს გამოიყენა.
+s_BuffReminder_Meads = თაფლუჭები
+s_BuffReminder_Meads_d = თაფლუჭები და ყველაფერი, რასაც ჭამ ან სვამ ერთწუთიანი ან უფრო ხანგრძლივი ბაფისთვის.
+s_BuffReminder_ThresholdSeconds = ზღვარი (წმ)
+s_BuffReminder_ThresholdSeconds_d = დარჩენილი წამები, როცა შეხსენება ჩნდება. ის ითვლის ბაფის დასრულებამდე.
+s_BuffReminder_Sound = ხმა
+s_BuffReminder_Sound_d = რბილი დაღმავალი წკრიალი ყოველ შეხსენებაზე.
+s_BuffReminder_SoundVolume = ხმის დონე
+s_BuffReminder_SoundVolume_d = წკრიალის ხმის დონე, თამაშის საკუთარ დონესთან ერთად.
+s_BuffReminder_SoundVolume_w = მოქმედებს, როცა „ხმა“ ჩართულია.
+
 # Build Materials
 sec_BuildMaterials = მასალები
 s_BuildMaterials_Enabled = ჩართული

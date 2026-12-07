@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Boksens midte. 0 er skærmens venstre kant, 1 den hø
 s_FoodReminder_AnchorY = Anker Y
 s_FoodReminder_AnchorY_d = Boksens top. 0 er skærmens bund, 1 toppen. Rykker selv ned for at gå fri af angrebsbanneret.
 
+# Buff Reminder
+sec_BuffReminder = Buffpåmindelse
+s_BuffReminder_Enabled = Aktiveret
+s_BuffReminder_Enabled_d = Påminder, når boss-kraften eller en mjød er ved at løbe ud. Vises i madpåmindelsens boks; placering og størrelse sættes under “Madpåmindelse”.
+s_BuffReminder_ForsakenPower = Boss-kraft
+s_BuffReminder_ForsakenPower_d = Boss-kraften, din egen eller en som en ven brugte tæt på dig.
+s_BuffReminder_Meads = Mjød
+s_BuffReminder_Meads_d = Mjød og alt andet, du spiser eller drikker for en buff på et minut eller mere.
+s_BuffReminder_ThresholdSeconds = Grænse (sek)
+s_BuffReminder_ThresholdSeconds_d = Sekunder tilbage, når påmindelsen vises. Den tæller ned, til buffen slutter.
+s_BuffReminder_Sound = Lyd
+s_BuffReminder_Sound_d = En blød faldende klokkelyd ved hver påmindelse.
+s_BuffReminder_SoundVolume = Lydstyrke
+s_BuffReminder_SoundVolume_d = Klokkelydens styrke, oven i spillets egen lydstyrke.
+s_BuffReminder_SoundVolume_w = Bruges når Lyd er til.
+
 # Build Materials
 sec_BuildMaterials = Byggematerialer
 s_BuildMaterials_Enabled = Aktiveret

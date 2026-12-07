@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Κέντρο του πλαισίου. 0 είναι η
 s_FoodReminder_AnchorY = Άγκυρα Y
 s_FoodReminder_AnchorY_d = Πάνω μέρος του πλαισίου. 0 είναι το κάτω μέρος της οθόνης, 1 το πάνω. Κατεβαίνει μόνο του για να μην καλύπτει το μήνυμα επιδρομής.
 
+# Buff Reminder
+sec_BuffReminder = Υπενθύμιση buff
+s_BuffReminder_Enabled = Ενεργό
+s_BuffReminder_Enabled_d = Σε ειδοποιεί όταν η δύναμη του boss ή ένα υδρόμελο πρόκειται να τελειώσει. Εμφανίζεται στο πλαίσιο της υπενθύμισης τροφής· θέση και μέγεθος ρυθμίζονται στο «Υπενθύμιση τροφής».
+s_BuffReminder_ForsakenPower = Δύναμη boss
+s_BuffReminder_ForsakenPower_d = Η δύναμη του boss, η δική σου ή αυτή που χρησιμοποίησε ένας φίλος κοντά σου.
+s_BuffReminder_Meads = Υδρόμελα
+s_BuffReminder_Meads_d = Υδρόμελα, και οτιδήποτε άλλο τρως ή πίνεις για buff ενός λεπτού ή περισσότερο.
+s_BuffReminder_ThresholdSeconds = Όριο (δευτ.)
+s_BuffReminder_ThresholdSeconds_d = Δευτερόλεπτα που απομένουν όταν εμφανίζεται η υπενθύμιση. Μετρά αντίστροφα ως το τέλος του buff.
+s_BuffReminder_Sound = Ήχος
+s_BuffReminder_Sound_d = Ένα απαλό κατιόν κουδούνισμα με κάθε υπενθύμιση.
+s_BuffReminder_SoundVolume = Ένταση ήχου
+s_BuffReminder_SoundVolume_d = Ένταση κουδουνίσματος, πάνω από την ένταση του παιχνιδιού.
+s_BuffReminder_SoundVolume_w = Ισχύει όταν ο Ήχος είναι ενεργός.
+
 # Build Materials
 sec_BuildMaterials = Υλικά κατασκευής
 s_BuildMaterials_Enabled = Ενεργό

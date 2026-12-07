@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = A doboz közepe. 0 a képernyő bal széle, 1 a jobb.
 s_FoodReminder_AnchorY = Horgony Y
 s_FoodReminder_AnchorY_d = A doboz teteje. 0 a képernyő alja, 1 a teteje. Magától lejjebb csúszik, hogy ne takarja a támadás feliratát.
 
+# Buff Reminder
+sec_BuffReminder = Hatás emlékeztető
+s_BuffReminder_Enabled = Bekapcsolva
+s_BuffReminder_Enabled_d = Szól, ha a főellenség-erő vagy egy mézsör hamarosan lejár. Az étel emlékeztető dobozában jelenik meg; helyét és méretét a „Étel emlékeztető” résznél állíthatod.
+s_BuffReminder_ForsakenPower = Főellenség-erő
+s_BuffReminder_ForsakenPower_d = A főellenség ereje, a sajátod vagy amit egy barát használt a közeledben.
+s_BuffReminder_Meads = Mézsörök
+s_BuffReminder_Meads_d = Mézsörök, és bármi más, amit legalább egyperces hatásért eszel vagy iszol.
+s_BuffReminder_ThresholdSeconds = Küszöb (mp)
+s_BuffReminder_ThresholdSeconds_d = Ennyi másodperccel a vége előtt jelenik meg. Visszaszámol, amíg a hatás véget ér.
+s_BuffReminder_Sound = Hang
+s_BuffReminder_Sound_d = Halk, ereszkedő csilingelés minden emlékeztetőnél.
+s_BuffReminder_SoundVolume = Hangerő
+s_BuffReminder_SoundVolume_d = A csilingelés hangereje, a játék hangereje felett.
+s_BuffReminder_SoundVolume_w = Csak ha be van kapcsolva: Hang.
+
 # Build Materials
 sec_BuildMaterials = Építőanyagok
 s_BuildMaterials_Enabled = Bekapcsolva

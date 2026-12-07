@@ -208,6 +208,22 @@ s_FoodReminder_AnchorX_d = Center of the box. 0 is the left of the screen, 1 the
 s_FoodReminder_AnchorY = Anchor Y
 s_FoodReminder_AnchorY_d = Top of the box. 0 is the bottom of the screen, 1 the top. Moves down by itself to clear the raid banner.
 
+# Buff Reminder
+sec_BuffReminder = Buff Reminder
+s_BuffReminder_Enabled = Enabled
+s_BuffReminder_Enabled_d = Remind when the Forsaken power or a mead is about to run out. Shows in the food reminder's box; place and size it under Food Reminder.
+s_BuffReminder_ForsakenPower = Forsaken Power
+s_BuffReminder_ForsakenPower_d = The boss power, yours or one a friend used near you.
+s_BuffReminder_Meads = Meads
+s_BuffReminder_Meads_d = Meads, and anything else you eat or drink for a buff of a minute or more.
+s_BuffReminder_ThresholdSeconds = Threshold Seconds
+s_BuffReminder_ThresholdSeconds_d = Seconds left when the reminder appears. It counts down until the buff ends.
+s_BuffReminder_Sound = Sound
+s_BuffReminder_Sound_d = A soft falling chime with each reminder.
+s_BuffReminder_SoundVolume = Sound Volume
+s_BuffReminder_SoundVolume_d = Chime volume, on top of the game's own volume.
+s_BuffReminder_SoundVolume_w = Used when Sound is on.
+
 # Build Materials
 sec_BuildMaterials = Build Materials
 s_BuildMaterials_Enabled = Enabled

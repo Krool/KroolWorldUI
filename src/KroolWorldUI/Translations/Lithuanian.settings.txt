@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Langelio centras. 0 yra kairysis ekrano kraštas, 1 d
 s_FoodReminder_AnchorY = Inkaras Y
 s_FoodReminder_AnchorY_d = Langelio viršus. 0 yra ekrano apačia, 1 viršus. Pats pasislenka žemyn, kad neuždengtų antpuolio užrašo.
 
+# Buff Reminder
+sec_BuffReminder = Efektų priminimai
+s_BuffReminder_Enabled = Įjungta
+s_BuffReminder_Enabled_d = Primena, kai boso galia ar midus netrukus baigsis. Rodoma maisto priminimų langelyje; vietą ir dydį nustatai skiltyje „Maisto priminimai“.
+s_BuffReminder_ForsakenPower = Boso galia
+s_BuffReminder_ForsakenPower_d = Boso galia: tavo ar ta, kurią draugas panaudojo šalia tavęs.
+s_BuffReminder_Meads = Midus
+s_BuffReminder_Meads_d = Midus ir visa kita, ką valgai ar geri dėl efekto, trunkančio minutę ar ilgiau.
+s_BuffReminder_ThresholdSeconds = Slenkstis (s)
+s_BuffReminder_ThresholdSeconds_d = Likusios sekundės, kai pasirodo priminimas. Jis skaičiuoja iki efekto pabaigos.
+s_BuffReminder_Sound = Garsas
+s_BuffReminder_Sound_d = Tylus krentantis skambtelėjimas su kiekvienu priminimu.
+s_BuffReminder_SoundVolume = Garso garsumas
+s_BuffReminder_SoundVolume_d = Skambtelėjimo garsumas, papildomai prie žaidimo garsumo.
+s_BuffReminder_SoundVolume_w = Galioja, kai įjungta: Garsas.
+
 # Build Materials
 sec_BuildMaterials = Statybinės medžiagos
 s_BuildMaterials_Enabled = Įjungta

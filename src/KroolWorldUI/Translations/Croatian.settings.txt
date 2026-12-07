@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Sredina okvira. 0 je lijevi rub zaslona, 1 desni.
 s_FoodReminder_AnchorY = Sidro Y
 s_FoodReminder_AnchorY_d = Vrh okvira. 0 je dno zaslona, 1 vrh. Sam se spušta da ne prekriva natpis napada.
 
+# Buff Reminder
+sec_BuffReminder = Podsjetnik za buffove
+s_BuffReminder_Enabled = Uključeno
+s_BuffReminder_Enabled_d = Podsjeća kad moć bossa ili medovina uskoro istječe. Prikazuje se u okviru podsjetnika za hranu; položaj i veličinu postavi pod „Podsjetnik za hranu”.
+s_BuffReminder_ForsakenPower = Moć bossa
+s_BuffReminder_ForsakenPower_d = Moć bossa, tvoja ili ona koju je prijatelj upotrijebio blizu tebe.
+s_BuffReminder_Meads = Medovine
+s_BuffReminder_Meads_d = Medovine i sve ostalo što jedeš ili piješ za buff od minute ili duže.
+s_BuffReminder_ThresholdSeconds = Prag, s
+s_BuffReminder_ThresholdSeconds_d = Preostale sekunde kad se podsjetnik pojavi. Odbrojava do kraja buffa.
+s_BuffReminder_Sound = Zvuk
+s_BuffReminder_Sound_d = Tihi silazni zvončić uz svaki podsjetnik.
+s_BuffReminder_SoundVolume = Glasnoća zvuka
+s_BuffReminder_SoundVolume_d = Glasnoća zvončića, povrh glasnoće same igre.
+s_BuffReminder_SoundVolume_w = Vrijedi kad je „Zvuk“ uključen.
+
 # Build Materials
 sec_BuildMaterials = Materijali za gradnju
 s_BuildMaterials_Enabled = Uključeno

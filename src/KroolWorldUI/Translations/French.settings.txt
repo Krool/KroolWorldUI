@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Centre du cadre. 0 est le bord gauche de l'écran, 1 
 s_FoodReminder_AnchorY = Ancre Y
 s_FoodReminder_AnchorY_d = Haut du cadre. 0 est le bas de l'écran, 1 le haut. Descend tout seul pour laisser la place à la bannière de raid.
 
+# Buff Reminder
+sec_BuffReminder = Rappel effets
+s_BuffReminder_Enabled = Activé
+s_BuffReminder_Enabled_d = Prévient quand le pouvoir de boss ou un hydromel va bientôt s'arrêter. S'affiche dans la boîte du rappel nourriture ; position et taille se règlent dans « Rappel nourriture ».
+s_BuffReminder_ForsakenPower = Pouvoir de boss
+s_BuffReminder_ForsakenPower_d = Le pouvoir de boss, le tien ou celui qu'un ami a utilisé près de toi.
+s_BuffReminder_Meads = Hydromels
+s_BuffReminder_Meads_d = Les hydromels, et tout ce que tu manges ou bois pour un effet d'une minute ou plus.
+s_BuffReminder_ThresholdSeconds = Seuil (s)
+s_BuffReminder_ThresholdSeconds_d = Secondes restantes à l'apparition du rappel. Il décompte jusqu'à la fin de l'effet.
+s_BuffReminder_Sound = Son
+s_BuffReminder_Sound_d = Un léger carillon descendant à chaque rappel.
+s_BuffReminder_SoundVolume = Volume du son
+s_BuffReminder_SoundVolume_d = Volume du carillon, en plus du volume du jeu.
+s_BuffReminder_SoundVolume_w = Utilisé quand Son est activé.
+
 # Build Materials
 sec_BuildMaterials = Matériaux
 s_BuildMaterials_Enabled = Activé

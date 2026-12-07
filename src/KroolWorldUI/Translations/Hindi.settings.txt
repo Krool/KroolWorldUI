@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = बॉक्स का केंद्र। 0 स्
 s_FoodReminder_AnchorY = एंकर Y
 s_FoodReminder_AnchorY_d = बॉक्स का ऊपरी भाग। 0 स्क्रीन का निचला किनारा है, 1 ऊपरी। रेड बैनर से बचने के लिए अपने आप नीचे खिसकता है।
 
+# Buff Reminder
+sec_BuffReminder = बफ़ रिमाइंडर
+s_BuffReminder_Enabled = चालू
+s_BuffReminder_Enabled_d = जब बॉस पावर या मीड खत्म होने वाला हो तो याद दिलाता है। भोजन रिमाइंडर के बॉक्स में दिखता है; जगह और आकार "भोजन रिमाइंडर" में सेट करें।
+s_BuffReminder_ForsakenPower = बॉस पावर
+s_BuffReminder_ForsakenPower_d = बॉस पावर, आपकी अपनी या किसी दोस्त की जो उसने आपके पास इस्तेमाल की।
+s_BuffReminder_Meads = मीड
+s_BuffReminder_Meads_d = मीड, और कुछ भी जो आप एक मिनट या उससे लंबे बफ़ के लिए खाते या पीते हैं।
+s_BuffReminder_ThresholdSeconds = सीमा (सेकंड)
+s_BuffReminder_ThresholdSeconds_d = रिमाइंडर दिखने पर बचे सेकंड। यह बफ़ खत्म होने तक उलटी गिनती करता है।
+s_BuffReminder_Sound = साउंड
+s_BuffReminder_Sound_d = हर रिमाइंडर के साथ एक हल्की उतरती घंटी।
+s_BuffReminder_SoundVolume = साउंड वॉल्यूम
+s_BuffReminder_SoundVolume_d = घंटी का वॉल्यूम, गेम के अपने वॉल्यूम के ऊपर।
+s_BuffReminder_SoundVolume_w = तब लागू जब साउंड चालू हो।
+
 # Build Materials
 sec_BuildMaterials = निर्माण सामग्री
 s_BuildMaterials_Enabled = चालू

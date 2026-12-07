@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Centro del riquadro. 0 è il bordo sinistro dello sch
 s_FoodReminder_AnchorY = Ancoraggio Y
 s_FoodReminder_AnchorY_d = Cima del riquadro. 0 è il fondo dello schermo, 1 la cima. Scende da solo per lasciare spazio al banner degli assalti.
 
+# Buff Reminder
+sec_BuffReminder = Promemoria effetti
+s_BuffReminder_Enabled = Attivo
+s_BuffReminder_Enabled_d = Avvisa quando il potere del boss o un idromele sta per finire. Appare nel riquadro del promemoria cibo; posizione e dimensione si impostano in «Promemoria cibo».
+s_BuffReminder_ForsakenPower = Potere del boss
+s_BuffReminder_ForsakenPower_d = Il potere del boss, il tuo o quello che un amico ha usato vicino a te.
+s_BuffReminder_Meads = Idromeli
+s_BuffReminder_Meads_d = Idromeli, e qualsiasi altra cosa che mangi o bevi per un effetto di un minuto o più.
+s_BuffReminder_ThresholdSeconds = Soglia (s)
+s_BuffReminder_ThresholdSeconds_d = Secondi rimasti quando appare il promemoria. Fa il conto alla rovescia fino alla fine dell'effetto.
+s_BuffReminder_Sound = Suono
+s_BuffReminder_Sound_d = Un leggero rintocco discendente a ogni promemoria.
+s_BuffReminder_SoundVolume = Volume suono
+s_BuffReminder_SoundVolume_d = Volume del rintocco, in aggiunta al volume del gioco.
+s_BuffReminder_SoundVolume_w = Usato se Suono è attivo.
+
 # Build Materials
 sec_BuildMaterials = Materiali
 s_BuildMaterials_Enabled = Attivo

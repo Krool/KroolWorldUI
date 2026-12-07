@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = 상자의 중앙. 0은 화면 왼쪽, 1은 오른쪽.
 s_FoodReminder_AnchorY = 기준점 Y
 s_FoodReminder_AnchorY_d = 상자의 위쪽. 0은 화면 아래, 1은 위. 습격 배너를 피해 자동으로 내려갑니다.
 
+# Buff Reminder
+sec_BuffReminder = 버프 알림
+s_BuffReminder_Enabled = 사용
+s_BuffReminder_Enabled_d = 보스 힘이나 벌꿀술 효과가 곧 끝날 때 알려 줍니다. 식량 알림 상자에 표시되며, 위치와 크기는 '식량 알림'에서 설정합니다.
+s_BuffReminder_ForsakenPower = 보스 힘
+s_BuffReminder_ForsakenPower_d = 보스 힘. 내 것이든 친구가 근처에서 사용한 것이든.
+s_BuffReminder_Meads = 벌꿀술
+s_BuffReminder_Meads_d = 벌꿀술, 그리고 1분 이상 버프를 얻으려고 먹거나 마시는 모든 것.
+s_BuffReminder_ThresholdSeconds = 알림 시점(초)
+s_BuffReminder_ThresholdSeconds_d = 알림이 나타날 때 남은 초. 버프가 끝날 때까지 카운트다운합니다.
+s_BuffReminder_Sound = 소리
+s_BuffReminder_Sound_d = 알림마다 내려가는 부드러운 차임을 울립니다.
+s_BuffReminder_SoundVolume = 소리 볼륨
+s_BuffReminder_SoundVolume_d = 차임 볼륨. 게임 자체 볼륨에 더해 적용됩니다.
+s_BuffReminder_SoundVolume_w = '소리' 설정이 켜져 있을 때 사용.
+
 # Build Materials
 sec_BuildMaterials = 건설 재료
 s_BuildMaterials_Enabled = 사용

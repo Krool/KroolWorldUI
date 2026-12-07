@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Rutans mitt. 0 är skärmens vänsterkant, 1 högerka
 s_FoodReminder_AnchorY = Ankare Y
 s_FoodReminder_AnchorY_d = Rutans överkant. 0 är skärmens nederkant, 1 överkanten. Flyttar ned sig själv för att inte täcka räd-banderollen.
 
+# Buff Reminder
+sec_BuffReminder = Buffpåminnelse
+s_BuffReminder_Enabled = Aktiverad
+s_BuffReminder_Enabled_d = Påminner när bosskraften eller ett mjöd snart tar slut. Visas i matpåminnelsens ruta; placering och storlek ställs in under ”Matpåminnelse”.
+s_BuffReminder_ForsakenPower = Bosskraft
+s_BuffReminder_ForsakenPower_d = Bosskraften, din egen eller en som en vän använde nära dig.
+s_BuffReminder_Meads = Mjöd
+s_BuffReminder_Meads_d = Mjöd och allt annat du äter eller dricker för en buff på en minut eller mer.
+s_BuffReminder_ThresholdSeconds = Gräns (sek)
+s_BuffReminder_ThresholdSeconds_d = Sekunder kvar när påminnelsen visas. Den räknar ner tills buffen tar slut.
+s_BuffReminder_Sound = Ljud
+s_BuffReminder_Sound_d = Ett mjukt fallande pling vid varje påminnelse.
+s_BuffReminder_SoundVolume = Ljudvolym
+s_BuffReminder_SoundVolume_d = Plingets volym, ovanpå spelets egen volym.
+s_BuffReminder_SoundVolume_w = Används när Ljud är på.
+
 # Build Materials
 sec_BuildMaterials = Byggmaterial
 s_BuildMaterials_Enabled = Aktiverad

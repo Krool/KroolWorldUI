@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Средина на полето. 0 е левиот �
 s_FoodReminder_AnchorY = Сидро Y
 s_FoodReminder_AnchorY_d = Врв на полето. 0 е дното на екранот, 1 врвот. Само се спушта за да не го покрива банерот за напад.
 
+# Buff Reminder
+sec_BuffReminder = Потсетник за бафови
+s_BuffReminder_Enabled = Вклучено
+s_BuffReminder_Enabled_d = Потсетува кога моќта на босот или медовина наскоро ќе истече. Се прикажува во полето на потсетникот за храна; местото и големината ги поставуваш во „Потсетник за храна“.
+s_BuffReminder_ForsakenPower = Моќ на босот
+s_BuffReminder_ForsakenPower_d = Моќта на босот, твојата или онаа што пријател ја употребил близу тебе.
+s_BuffReminder_Meads = Медовини
+s_BuffReminder_Meads_d = Медовини и сè друго што јадеш или пиеш за баф од една минута или подолго.
+s_BuffReminder_ThresholdSeconds = Праг, сек
+s_BuffReminder_ThresholdSeconds_d = Преостанати секунди кога ќе се појави потсетникот. Одбројува до крајот на бафот.
+s_BuffReminder_Sound = Звук
+s_BuffReminder_Sound_d = Тивко опаѓачко ѕвонче со секој потсетник.
+s_BuffReminder_SoundVolume = Јачина на звук
+s_BuffReminder_SoundVolume_d = Јачина на ѕвончето, над јачината на самата игра.
+s_BuffReminder_SoundVolume_w = Важи кога „Звук“ е вклучено.
+
 # Build Materials
 sec_BuildMaterials = Градежни материјали
 s_BuildMaterials_Enabled = Вклучено

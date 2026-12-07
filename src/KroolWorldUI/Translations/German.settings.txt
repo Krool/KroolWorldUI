@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Mitte des Felds. 0 ist der linke Bildschirmrand, 1 de
 s_FoodReminder_AnchorY = Anker Y
 s_FoodReminder_AnchorY_d = Oberkante des Felds. 0 ist der untere Bildschirmrand, 1 der obere. Rutscht von selbst nach unten, um dem Überfall-Banner auszuweichen.
 
+# Buff Reminder
+sec_BuffReminder = Buff-Erinnerung
+s_BuffReminder_Enabled = Aktiviert
+s_BuffReminder_Enabled_d = Erinnert, wenn die Bosskraft oder ein Met bald ausläuft. Erscheint im Kasten der Nahrungserinnerung; Position und Größe stellst du unter „Nahrungserinnerung“ ein.
+s_BuffReminder_ForsakenPower = Bosskraft
+s_BuffReminder_ForsakenPower_d = Die Bosskraft, deine eigene oder eine, die ein Freund in deiner Nähe benutzt hat.
+s_BuffReminder_Meads = Met
+s_BuffReminder_Meads_d = Met und alles andere, was du für einen Buff von einer Minute oder länger isst oder trinkst.
+s_BuffReminder_ThresholdSeconds = Schwelle (Sek.)
+s_BuffReminder_ThresholdSeconds_d = Verbleibende Sekunden, wenn die Erinnerung erscheint. Sie zählt herunter, bis der Buff endet.
+s_BuffReminder_Sound = Ton
+s_BuffReminder_Sound_d = Ein leiser fallender Glockenton bei jeder Erinnerung.
+s_BuffReminder_SoundVolume = Tonlautstärke
+s_BuffReminder_SoundVolume_d = Lautstärke des Tons, zusätzlich zur Lautstärke des Spiels.
+s_BuffReminder_SoundVolume_w = Gilt, wenn Ton an ist.
+
 # Build Materials
 sec_BuildMaterials = Baumaterial
 s_BuildMaterials_Enabled = Aktiviert

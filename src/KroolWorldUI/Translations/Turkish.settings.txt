@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Kutunun merkezi. 0 ekranın solu, 1 sağı.
 s_FoodReminder_AnchorY = Çapa Y
 s_FoodReminder_AnchorY_d = Kutunun üstü. 0 ekranın altı, 1 üstü. Baskın bildirimine yer açmak için kendiliğinden aşağı iner.
 
+# Buff Reminder
+sec_BuffReminder = Etki Hatırlatıcı
+s_BuffReminder_Enabled = Etkin
+s_BuffReminder_Enabled_d = Boss gücü ya da bir bal şarabı bitmek üzereyken hatırlatır. Yiyecek hatırlatıcısının kutusunda görünür; yeri ve boyutu "Yiyecek Hatırlatıcı" altında ayarlanır.
+s_BuffReminder_ForsakenPower = Boss Gücü
+s_BuffReminder_ForsakenPower_d = Boss gücü, seninki ya da bir arkadaşın yakınında kullandığı.
+s_BuffReminder_Meads = Bal Şarapları
+s_BuffReminder_Meads_d = Bal şarapları ve bir dakika ya da daha uzun bir etki için yediğin ya da içtiğin her şey.
+s_BuffReminder_ThresholdSeconds = Eşik (sn)
+s_BuffReminder_ThresholdSeconds_d = Hatırlatma göründüğünde kalan saniye. Etki bitene kadar geri sayar.
+s_BuffReminder_Sound = Ses
+s_BuffReminder_Sound_d = Her hatırlatmada yumuşak, alçalan bir çan sesi.
+s_BuffReminder_SoundVolume = Ses Düzeyi
+s_BuffReminder_SoundVolume_d = Çan sesinin düzeyi, oyunun kendi ses düzeyinin üstüne.
+s_BuffReminder_SoundVolume_w = Ses açıksa geçerlidir.
+
 # Build Materials
 sec_BuildMaterials = Yapı Malzemeleri
 s_BuildMaterials_Enabled = Etkin

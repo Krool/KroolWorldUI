@@ -168,7 +168,7 @@ namespace KroolWorldUI
             if (active)
             {
                 SkillXpBarStack.GetOrCreate()?.Preview(Player.m_localPlayer.GetSkills());
-                FoodCalloutHud.Preview(true, playSound: !_previewWas && FoodCallout.Sound.Value);
+                FoodCalloutHud.Preview(true, starting: !_previewWas);
                 SaveCountdownHud.Preview(true);
                 RestedCountdownHud.Preview(true);
                 AmmoWarningHud.Preview(true);
@@ -177,7 +177,7 @@ namespace KroolWorldUI
             }
             else if (_previewWas)
             {
-                FoodCalloutHud.Preview(false, playSound: false);
+                FoodCalloutHud.Preview(false, starting: false);
                 SaveCountdownHud.Preview(false);
                 RestedCountdownHud.Preview(false);
                 AmmoWarningHud.Preview(false);

@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Laatikon keskikohta. 0 on ruudun vasen reuna, 1 oikea
 s_FoodReminder_AnchorY = Ankkuri Y
 s_FoodReminder_AnchorY_d = Laatikon yläreuna. 0 on ruudun alareuna, 1 yläreuna. Siirtyy itse alemmas hyökkäysilmoituksen tieltä.
 
+# Buff Reminder
+sec_BuffReminder = Buffimuistutus
+s_BuffReminder_Enabled = Käytössä
+s_BuffReminder_Enabled_d = Muistuttaa, kun pomovoima tai sima on loppumassa. Näkyy ruokamuistutuksen laatikossa; sijainti ja koko asetetaan kohdassa ”Ruokamuistutus”.
+s_BuffReminder_ForsakenPower = Pomovoima
+s_BuffReminder_ForsakenPower_d = Pomovoima, oma tai ystävän lähelläsi käyttämä.
+s_BuffReminder_Meads = Simat
+s_BuffReminder_Meads_d = Simat ja kaikki muu, mitä syöt tai juot vähintään minuutin buffin takia.
+s_BuffReminder_ThresholdSeconds = Raja (s)
+s_BuffReminder_ThresholdSeconds_d = Jäljellä olevat sekunnit, kun muistutus ilmestyy. Se laskee alas, kunnes buffi päättyy.
+s_BuffReminder_Sound = Ääni
+s_BuffReminder_Sound_d = Pehmeä laskeva kilahdus jokaisen muistutuksen kanssa.
+s_BuffReminder_SoundVolume = Äänenvoimakkuus
+s_BuffReminder_SoundVolume_d = Kilahduksen voimakkuus pelin oman voimakkuuden lisäksi.
+s_BuffReminder_SoundVolume_w = Vaikuttaa, kun Ääni on päällä.
+
 # Build Materials
 sec_BuildMaterials = Rakennusmateriaalit
 s_BuildMaterials_Enabled = Käytössä

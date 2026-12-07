@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = กึ่งกลางกล่อง 0 คือ�
 s_FoodReminder_AnchorY = จุดยึด Y
 s_FoodReminder_AnchorY_d = ขอบบนของกล่อง 0 คือขอบล่างของจอ 1 คือขอบบน เลื่อนลงเองเพื่อหลบป้ายการบุก
 
+# Buff Reminder
+sec_BuffReminder = เตือนบัฟ
+s_BuffReminder_Enabled = เปิดใช้
+s_BuffReminder_Enabled_d = เตือนเมื่อพลังบอสหรือมี้ดใกล้หมด แสดงในกล่องเตือนอาหาร ตั้งตำแหน่งและขนาดได้ที่ “เตือนอาหาร”
+s_BuffReminder_ForsakenPower = พลังบอส
+s_BuffReminder_ForsakenPower_d = พลังบอส ของคุณเองหรือที่เพื่อนใช้ใกล้คุณ
+s_BuffReminder_Meads = มี้ด
+s_BuffReminder_Meads_d = มี้ด และของอื่นที่กินหรือดื่มเพื่อบัฟที่นานหนึ่งนาทีขึ้นไป
+s_BuffReminder_ThresholdSeconds = เกณฑ์ (วินาที)
+s_BuffReminder_ThresholdSeconds_d = วินาทีที่เหลือเมื่อการเตือนปรากฏ จะนับถอยหลังจนบัฟหมด
+s_BuffReminder_Sound = เสียง
+s_BuffReminder_Sound_d = เสียงกริ๊งเบาๆ แบบไล่ลงทุกครั้งที่เตือน
+s_BuffReminder_SoundVolume = ระดับเสียง
+s_BuffReminder_SoundVolume_d = ระดับเสียงกริ๊ง ซ้อนกับระดับเสียงของเกม
+s_BuffReminder_SoundVolume_w = ใช้เมื่อเปิด “เสียง”
+
 # Build Materials
 sec_BuildMaterials = วัสดุก่อสร้าง
 s_BuildMaterials_Enabled = เปิดใช้

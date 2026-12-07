@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Centrul casetei. 0 e marginea stângă a ecranului, 1
 s_FoodReminder_AnchorY = Ancoră Y
 s_FoodReminder_AnchorY_d = Partea de sus a casetei. 0 e partea de jos a ecranului, 1 cea de sus. Coboară singură ca să lase loc bannerului de invazie.
 
+# Buff Reminder
+sec_BuffReminder = Notificări efecte
+s_BuffReminder_Enabled = Activat
+s_BuffReminder_Enabled_d = Te anunță când puterea boss-ului sau un mied e pe terminate. Apare în caseta notificărilor de mâncare; poziția și mărimea se setează la „Notificări mâncare”.
+s_BuffReminder_ForsakenPower = Puterea boss-ului
+s_BuffReminder_ForsakenPower_d = Puterea boss-ului, a ta sau una folosită de un prieten lângă tine.
+s_BuffReminder_Meads = Mied
+s_BuffReminder_Meads_d = Mied și orice altceva mănânci sau bei pentru un efect de un minut sau mai mult.
+s_BuffReminder_ThresholdSeconds = Prag (s)
+s_BuffReminder_ThresholdSeconds_d = Secunde rămase când apare notificarea. Numără invers până se termină efectul.
+s_BuffReminder_Sound = Sunet
+s_BuffReminder_Sound_d = Un clinchet discret descendent la fiecare notificare.
+s_BuffReminder_SoundVolume = Volum sunet
+s_BuffReminder_SoundVolume_d = Volumul clinchetului, peste volumul jocului.
+s_BuffReminder_SoundVolume_w = Folosit când Sunet este pornit.
+
 # Build Materials
 sec_BuildMaterials = Materiale
 s_BuildMaterials_Enabled = Activat

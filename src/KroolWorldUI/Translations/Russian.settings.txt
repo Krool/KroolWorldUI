@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Центр окна. 0: левый край экра�
 s_FoodReminder_AnchorY = Якорь Y
 s_FoodReminder_AnchorY_d = Верх окна. 0: низ экрана, 1: верх. Само сдвигается вниз, чтобы не закрывать баннер набега.
 
+# Buff Reminder
+sec_BuffReminder = Напоминание о баффах
+s_BuffReminder_Enabled = Включено
+s_BuffReminder_Enabled_d = Напоминает, когда сила босса или медовуха скоро закончится. Показывается в окне напоминания о еде; место и размер задаются в разделе «Напоминание о еде».
+s_BuffReminder_ForsakenPower = Сила босса
+s_BuffReminder_ForsakenPower_d = Сила босса, твоя или та, что друг применил рядом с тобой.
+s_BuffReminder_Meads = Медовуха
+s_BuffReminder_Meads_d = Медовуха и всё прочее, что ты ешь или пьёшь ради баффа на минуту или дольше.
+s_BuffReminder_ThresholdSeconds = Порог, с
+s_BuffReminder_ThresholdSeconds_d = Сколько секунд остаётся, когда появляется напоминание. Оно отсчитывает время до конца баффа.
+s_BuffReminder_Sound = Звук
+s_BuffReminder_Sound_d = Тихий нисходящий звон при каждом напоминании.
+s_BuffReminder_SoundVolume = Громкость звука
+s_BuffReminder_SoundVolume_d = Громкость звона, поверх громкости самой игры.
+s_BuffReminder_SoundVolume_w = Используется, если включен параметр «Звук».
+
 # Build Materials
 sec_BuildMaterials = Стройматериалы
 s_BuildMaterials_Enabled = Включено

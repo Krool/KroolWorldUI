@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Miðja kassans. 0 er vinstri brún skjásins, 1 sú h
 s_FoodReminder_AnchorY = Akkeri Y
 s_FoodReminder_AnchorY_d = Toppur kassans. 0 er botn skjásins, 1 toppurinn. Færist sjálfur niður til að víkja fyrir árásarborðanum.
 
+# Buff Reminder
+sec_BuffReminder = Áhrifaáminning
+s_BuffReminder_Enabled = Virkt
+s_BuffReminder_Enabled_d = Minnir á þegar bosskrafturinn eða mjöður er að renna út. Birtist í kassa mataráminningar; staðsetning og stærð eru stillt undir „Mataráminning“.
+s_BuffReminder_ForsakenPower = Bosskraftur
+s_BuffReminder_ForsakenPower_d = Bosskrafturinn, þinn eigin eða sá sem vinur notaði nálægt þér.
+s_BuffReminder_Meads = Mjöður
+s_BuffReminder_Meads_d = Mjöður og allt annað sem þú borðar eða drekkur fyrir áhrif sem vara í mínútu eða lengur.
+s_BuffReminder_ThresholdSeconds = Mörk (sek)
+s_BuffReminder_ThresholdSeconds_d = Sekúndur eftir þegar áminningin birtist. Hún telur niður þar til áhrifin enda.
+s_BuffReminder_Sound = Hljóð
+s_BuffReminder_Sound_d = Mjúkur fallandi bjölluhljómur með hverri áminningu.
+s_BuffReminder_SoundVolume = Hljóðstyrkur
+s_BuffReminder_SoundVolume_d = Styrkur bjöllunnar, ofan á hljóðstyrk leiksins.
+s_BuffReminder_SoundVolume_w = Notað þegar Hljóð er á.
+
 # Build Materials
 sec_BuildMaterials = Byggingarefni
 s_BuildMaterials_Enabled = Virkt

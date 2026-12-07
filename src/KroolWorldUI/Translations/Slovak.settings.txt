@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Stred okna. 0 je ľavý okraj obrazovky, 1 pravý.
 s_FoodReminder_AnchorY = Kotva Y
 s_FoodReminder_AnchorY_d = Vrch okna. 0 je spodok obrazovky, 1 vrch. Samo sa posunie nižšie, aby nezakrylo oznámenie nájazdu.
 
+# Buff Reminder
+sec_BuffReminder = Pripomienky efektov
+s_BuffReminder_Enabled = Zapnuté
+s_BuffReminder_Enabled_d = Pripomenie, keď sila bossa alebo medovina čoskoro vyprší. Zobrazuje sa v okne pripomienok jedla; polohu a veľkosť nastavíš v sekcii „Pripomienky jedla“.
+s_BuffReminder_ForsakenPower = Sila bossa
+s_BuffReminder_ForsakenPower_d = Sila bossa, tvoja alebo tá, ktorú použil priateľ blízko teba.
+s_BuffReminder_Meads = Medoviny
+s_BuffReminder_Meads_d = Medoviny a čokoľvek iné, čo zješ alebo vypiješ pre efekt na minútu či dlhšie.
+s_BuffReminder_ThresholdSeconds = Prah (s)
+s_BuffReminder_ThresholdSeconds_d = Zostávajúce sekundy, keď sa pripomienka objaví. Odpočítava do konca efektu.
+s_BuffReminder_Sound = Zvuk
+s_BuffReminder_Sound_d = Tiché klesajúce cinknutie pri každej pripomienke.
+s_BuffReminder_SoundVolume = Hlasitosť zvuku
+s_BuffReminder_SoundVolume_d = Hlasitosť cinknutia, navyše k hlasitosti hry.
+s_BuffReminder_SoundVolume_w = Platí, keď je zapnuté: Zvuk.
+
 # Build Materials
 sec_BuildMaterials = Stavebné materiály
 s_BuildMaterials_Enabled = Zapnuté

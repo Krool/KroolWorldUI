@@ -122,12 +122,16 @@ namespace KroolWorldUI.Features
         {
             private static void Postfix()
             {
-                if (Enabled.Value)
+                if (Enabled.Value || BuffReminder.Enabled.Value)
                     FoodCalloutHud.Ensure();
             }
         }
     }
 
+    /// <summary>
+    /// The reminder box: food rows (FoodCallout) and buff rows (BuffReminder), placed and sized by
+    /// the Food Reminder settings.
+    /// </summary>
     internal class FoodCalloutHud : MonoBehaviour
     {
         private const float RowHeight = 30f;
@@ -136,6 +140,7 @@ namespace KroolWorldUI.Features
         private const float MaxWidth = 460f;
         private const float TimeWidth = 92f;
         private const float FadeSeconds = 0.6f;
+        private const float BuffEndHold = 1f;  // an ended buff's row stays at 0:00 this long, then fades
         private const float LoginGraceSeconds = 10f;
         private const float NoFoodDelaySeconds = 3f; // foods load with the player; do not flash before
         private const string NoFoodKey = "_nofood";
@@ -148,6 +153,7 @@ namespace KroolWorldUI.Features
         private static FoodCalloutHud _instance;
         private static readonly HudKit.FailFlag _failed = new HudKit.FailFlag();
         private static AudioClip _chime;
+        private static AudioClip _buffChime;
 
         private RectTransform _rect;
         private CanvasGroup _group;
@@ -155,12 +161,17 @@ namespace KroolWorldUI.Features
         private TMP_Text _textTemplate;
         private Sprite _forkSprite;
         private float _createdAt;
-        private bool _previewing;
+        private int _sampleSet = -1;
         private bool _noFoodDismissed;
         private Player _noFoodPlayer;
         private float _playerSince;
 
-        private enum Kind { RunningOut, CanEat, NoFood, Sample }
+        private enum Kind { RunningOut, CanEat, NoFood, Buff, Sample }
+
+        // Held, so checking them every frame does not allocate a new delegate each time.
+        private static readonly System.Predicate<Row> IsFoodRow =
+            r => r.Kind == Kind.RunningOut || r.Kind == Kind.CanEat || r.Kind == Kind.NoFood;
+        private static readonly System.Predicate<Row> IsBuffRow = r => r.Kind == Kind.Buff;
 
         private class Row
         {
@@ -174,6 +185,10 @@ namespace KroolWorldUI.Features
             public TMP_Text Time; // right-aligned, fixed-width digits, so the countdown holds still
             public float ShownAt;
             public bool Persistent;
+            // Buff rows: the effect's name hash, the second last drawn, and when it ended (-1 while on).
+            public int Hash;
+            public int ShownSecs = -1;
+            public float EndedAt = -1f;
         }
 
         private readonly List<Row> _rows = new List<Row>();
@@ -186,6 +201,10 @@ namespace KroolWorldUI.Features
         private const float FinalSeconds = 60f;
         private readonly HashSet<string> _seen = new HashSet<string>();
         private readonly HashSet<string> _present = new HashSet<string>();
+        // Per buff (by name hash): true once seen above the threshold, so the next drop below it fires.
+        private readonly Dictionary<int, bool> _armedBuff = new Dictionary<int, bool>();
+        private readonly HashSet<int> _buffsOn = new HashSet<int>();
+        private readonly List<int> _buffsGone = new List<int>();
         private readonly Vector3[] _corners = new Vector3[4];
 
         internal static void Ensure()
@@ -237,28 +256,43 @@ namespace KroolWorldUI.Features
                 _instance = null;
         }
 
-        /// <summary>Settings-window preview: one sample row per enabled reminder.</summary>
-        internal static void Preview(bool on, bool playSound)
+        /// <summary>
+        /// Settings-window preview: one sample row per enabled reminder, rebuilt when one is turned
+        /// on or off. <paramref name="starting"/>: the first frame, which plays a chime.
+        /// </summary>
+        internal static void Preview(bool on, bool starting)
         {
             var f = _instance;
             if (f == null || _failed.IsSet)
                 return;
-            f._previewing = on;
             if (!on)
             {
+                f._sampleSet = -1;
                 f.RemoveRows(r => r.Kind == Kind.Sample);
                 return;
             }
-            if (f._rows.Exists(r => r.Kind == Kind.Sample))
+            bool food = FoodCallout.Enabled.Value;
+            bool low = food && FoodCallout.RunningOut.Value;
+            bool eat = food && FoodCallout.CanEatAgain.Value;
+            bool none = food && FoodCallout.NoFood.Value;
+            bool buff = BuffReminder.Enabled.Value && (BuffReminder.ForsakenPower.Value || BuffReminder.Meads.Value);
+            int set = (low ? 1 : 0) | (eat ? 2 : 0) | (none ? 4 : 0) | (buff ? 8 : 0);
+            if (set == f._sampleSet)
                 return;
-            if (FoodCallout.RunningOut.Value)
-                f.SampleRow("_s1", L10n.T("food_running_low"), f.TimeText(239f), Warn);
-            if (FoodCallout.CanEatAgain.Value)
-                f.SampleRow("_s2", L10n.T("food_can_eat_again"), f.TimeText(1199f), Ready);
-            if (FoodCallout.NoFood.Value)
-                f.SampleRow("_s3", L10n.T("food_none"), f.DismissHint(), Muted);
-            if (playSound)
+            f._sampleSet = set;
+            f.RemoveRows(r => r.Kind == Kind.Sample);
+            if (low)
+                f.SampleRow("_s1", L10n.T("food_running_low"), f.TimeText(239f), Warn, f._forkSprite);
+            if (eat)
+                f.SampleRow("_s2", L10n.T("food_can_eat_again"), f.TimeText(1199f), Ready, f._forkSprite);
+            if (none)
+                f.SampleRow("_s3", L10n.T("food_none"), f.DismissHint(), Muted, f._forkSprite);
+            if (buff)
+                f.SampleRow("_s4", L10n.T("food_running_low"), f.TimeText(29f), Warn, BuffReminder.SampleIcon());
+            if (starting && (low || eat || none) && FoodCallout.Sound.Value)
                 f.PlayChime();
+            else if (starting && buff && BuffReminder.Sound.Value)
+                f.PlayBuffChime();
         }
 
         private void Update()
@@ -280,19 +314,35 @@ namespace KroolWorldUI.Features
         private void Tick()
         {
             var player = Player.m_localPlayer;
-            if (!FoodCallout.Enabled.Value || !HudKit.Allowed || player == null)
+            bool food = FoodCallout.Enabled.Value, buffs = BuffReminder.Enabled.Value;
+            if ((!food && !buffs) || !HudKit.Allowed || player == null)
             {
                 _group.alpha = 0f;
                 return;
             }
 
-            bool fired = false;
-            var foods = player.GetFoods();
-            CheckFoods(foods, ref fired);
-            CheckNoFood(player, foods, ref fired);
+            // Each half runs only while its feature is on; turning one off clears its rows.
+            bool fired = false, buffFired = false;
+            if (food)
+            {
+                var foods = player.GetFoods();
+                CheckFoods(foods, ref fired);
+                CheckNoFood(player, foods, ref fired);
+            }
+            else if (_rows.Exists(IsFoodRow))
+            {
+                RemoveRows(IsFoodRow);
+            }
+            if (buffs)
+                CheckBuffs(player, ref buffFired);
+            else if (_rows.Exists(IsBuffRow))
+                RemoveRows(IsBuffRow);
 
+            // One chime a frame; food's when both fire at once.
             if (fired && FoodCallout.Sound.Value)
                 PlayChime();
+            else if (buffFired && BuffReminder.Sound.Value)
+                PlayBuffChime();
 
             // Per-row fade; persistent and preview rows stay at full.
             float hold = FoodCallout.ShowSeconds.Value;
@@ -304,6 +354,20 @@ namespace KroolWorldUI.Features
                 if (row.Persistent || row.Kind == Kind.Sample)
                 {
                     row.Group.alpha = 1f;
+                    continue;
+                }
+                if (row.Kind == Kind.Buff)
+                {
+                    // Up while the buff lasts, then a moment at 0:00 and a fade.
+                    float gone = row.EndedAt < 0f ? 0f : now - row.EndedAt;
+                    if (gone > BuffEndHold + FadeSeconds)
+                    {
+                        Destroy(row.Root);
+                        _rows.RemoveAt(i);
+                        removed = true;
+                        continue;
+                    }
+                    row.Group.alpha = gone <= BuffEndHold ? 1f : 1f - (gone - BuffEndHold) / FadeSeconds;
                     continue;
                 }
                 float age = now - row.ShownAt;
@@ -412,6 +476,99 @@ namespace KroolWorldUI.Features
                 map.Remove(k);
         }
 
+        private static string BuffKey(int hash) => "_buff" + hash;
+
+        /// <summary>
+        /// Buff rows: one fires when a watched buff drops below the threshold, having been seen above
+        /// it (a buff that starts out shorter never fires), and counts down until the buff ends.
+        /// </summary>
+        private void CheckBuffs(Player player, ref bool fired)
+        {
+            float threshold = BuffReminder.ThresholdSeconds.Value;
+            player.GetGuardianPowerHUD(out var ownPower, out _);
+            var on = _buffsOn;
+            on.Clear();
+            foreach (var se in player.GetSEMan().GetStatusEffects())
+            {
+                if (!BuffReminder.Watched(se, ownPower))
+                    continue;
+                int hash = se.NameHash();
+                on.Add(hash);
+                float left = se.GetRemaningTime();
+                var row = FindBuffRow(hash);
+                if (left >= threshold)
+                {
+                    _armedBuff[hash] = true;
+                    // Topped up (a friend used the same power again): this countdown is over.
+                    if (row != null && row.EndedAt < 0f)
+                        row.EndedAt = Time.time;
+                    continue;
+                }
+                if (_armedBuff.TryGetValue(hash, out bool armed) && armed)
+                {
+                    _armedBuff[hash] = false;
+                    row = ShowBuff(se, hash);
+                    fired = true;
+                }
+                if (row != null && row.EndedAt < 0f)
+                    SetBuffTime(row, left);
+            }
+
+            foreach (var row in _rows)
+            {
+                if (row.Kind == Kind.Buff && row.EndedAt < 0f && !on.Contains(row.Hash))
+                {
+                    row.EndedAt = Time.time;
+                    SetBuffTime(row, 0f);
+                }
+            }
+            // Forget buffs that are gone; the next one arms when first seen above the threshold.
+            if (_armedBuff.Count > on.Count)
+            {
+                _buffsGone.Clear();
+                foreach (var hash in _armedBuff.Keys)
+                    if (!on.Contains(hash))
+                        _buffsGone.Add(hash);
+                foreach (var hash in _buffsGone)
+                    _armedBuff.Remove(hash);
+            }
+        }
+
+        private Row FindBuffRow(int hash)
+        {
+            foreach (var r in _rows)
+                if (r.Kind == Kind.Buff && r.Hash == hash)
+                    return r;
+            return null;
+        }
+
+        private Row ShowBuff(StatusEffect se, int hash)
+        {
+            var row = FindBuffRow(hash) ?? NewRow(BuffKey(hash), Kind.Buff);
+            row.Hash = hash;
+            row.EndedAt = -1f;
+            row.ShownAt = Time.time;
+            row.ShownSecs = -1;
+            row.Icon.sprite = se.m_icon;
+            row.Icon.enabled = row.Icon.sprite != null;
+            row.Name.text = string.IsNullOrEmpty(se.m_name) ? se.name
+                : Localization.instance != null ? Localization.instance.Localize(se.m_name) : se.m_name;
+            row.Time.color = Warn;
+            SetBuffTime(row, se.GetRemaningTime());
+            Relayout();
+            return row;
+        }
+
+        /// <summary>Redraws the countdown only when the shown second changes.</summary>
+        private void SetBuffTime(Row row, float seconds)
+        {
+            int secs = Mathf.Max(0, Mathf.CeilToInt(seconds));
+            if (secs == row.ShownSecs)
+                return;
+            row.ShownSecs = secs;
+            row.Time.text = TimeText(secs);
+        }
+
         /// <summary>
         /// The no-food message: up while the condition holds, not dismissed, and the player is
         /// actually in control (not mid-arrival on a new character, not dead).
@@ -518,11 +675,11 @@ namespace KroolWorldUI.Features
             Relayout();
         }
 
-        private void SampleRow(string key, string name, string time, Color timeColor)
+        private void SampleRow(string key, string name, string time, Color timeColor, Sprite icon)
         {
             var row = NewRow(key, Kind.Sample);
-            row.Icon.sprite = _forkSprite;
-            row.Icon.enabled = _forkSprite != null;
+            row.Icon.sprite = icon;
+            row.Icon.enabled = icon != null;
             row.Name.text = name;
             row.Time.text = time;
             row.Time.color = timeColor;
@@ -657,6 +814,15 @@ namespace KroolWorldUI.Features
             if (_chime == null) // explicit: ??= skips Unity's destroyed-object check
                 _chime = BuildChime();
             _audio.PlayOneShot(_chime, General.Vol(FoodCallout.SoundVolume.Value));
+        }
+
+        private void PlayBuffChime()
+        {
+            if (_audio == null)
+                return;
+            if (_buffChime == null) // explicit: ??= skips Unity's destroyed-object check
+                _buffChime = BuffReminder.BuildChime();
+            _audio.PlayOneShot(_buffChime, General.Vol(BuffReminder.SoundVolume.Value));
         }
 
         /// <summary>Two soft rising notes (E5 then A5), about 0.35 s.</summary>

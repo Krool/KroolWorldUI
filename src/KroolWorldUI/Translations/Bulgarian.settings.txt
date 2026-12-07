@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Център на кутията. 0 е левият �
 s_FoodReminder_AnchorY = Котва Y
 s_FoodReminder_AnchorY_d = Горе на кутията. 0 е долният край на екрана, 1 горният. Сама слиза надолу, за да не закрива банера за нападение.
 
+# Buff Reminder
+sec_BuffReminder = Напомняне за бафове
+s_BuffReminder_Enabled = Включено
+s_BuffReminder_Enabled_d = Напомня, когато силата на боса или медовина е на изчерпване. Показва се в полето на напомнянето за храна; мястото и размерът се задават в „Напомняне за храна“.
+s_BuffReminder_ForsakenPower = Сила на боса
+s_BuffReminder_ForsakenPower_d = Силата на боса, твоята или на приятел, използвана близо до теб.
+s_BuffReminder_Meads = Медовини
+s_BuffReminder_Meads_d = Медовини и всичко друго, което ядеш или пиеш за баф от минута или повече.
+s_BuffReminder_ThresholdSeconds = Праг, сек
+s_BuffReminder_ThresholdSeconds_d = Оставащи секунди, когато се появи напомнянето. То отброява до края на бафа.
+s_BuffReminder_Sound = Звук
+s_BuffReminder_Sound_d = Тих низходящ звън с всяко напомняне.
+s_BuffReminder_SoundVolume = Сила на звука
+s_BuffReminder_SoundVolume_d = Сила на звъна, отгоре на силата на звука в играта.
+s_BuffReminder_SoundVolume_w = Важи при включена настройка „Звук“.
+
 # Build Materials
 sec_BuildMaterials = Стройматериали
 s_BuildMaterials_Enabled = Включено

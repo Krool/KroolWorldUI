@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Centro del recuadro. 0 es el borde izquierdo de la pa
 s_FoodReminder_AnchorY = Ancla Y
 s_FoodReminder_AnchorY_d = Parte superior del recuadro. 0 es la parte inferior de la pantalla, 1 la superior. Baja solo para dejar sitio al aviso de asalto.
 
+# Buff Reminder
+sec_BuffReminder = Aviso de efectos
+s_BuffReminder_Enabled = Activado
+s_BuffReminder_Enabled_d = Avisa cuando el poder del jefe o un hidromiel está por acabarse. Aparece en el recuadro del aviso de comida; la posición y el tamaño se ajustan en «Aviso de comida».
+s_BuffReminder_ForsakenPower = Poder del jefe
+s_BuffReminder_ForsakenPower_d = El poder del jefe, el tuyo o uno que un amigo usó cerca de ti.
+s_BuffReminder_Meads = Hidromieles
+s_BuffReminder_Meads_d = Hidromieles, y cualquier otra cosa que comas o bebas por un efecto de un minuto o más.
+s_BuffReminder_ThresholdSeconds = Umbral (s)
+s_BuffReminder_ThresholdSeconds_d = Segundos restantes cuando aparece el aviso. Cuenta atrás hasta que el efecto termina.
+s_BuffReminder_Sound = Sonido
+s_BuffReminder_Sound_d = Un tintineo suave descendente con cada aviso.
+s_BuffReminder_SoundVolume = Volumen de sonido
+s_BuffReminder_SoundVolume_d = Volumen del tintineo, sumado al volumen del juego.
+s_BuffReminder_SoundVolume_w = Se usa si Sonido está activado.
+
 # Build Materials
 sec_BuildMaterials = Materiales
 s_BuildMaterials_Enabled = Activado

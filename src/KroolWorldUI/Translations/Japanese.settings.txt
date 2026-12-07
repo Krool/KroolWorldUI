@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = 枠の中心。0が画面の左端、1が右端。
 s_FoodReminder_AnchorY = アンカーY
 s_FoodReminder_AnchorY_d = 枠の上端。0が画面の下端、1が上端。襲撃のバナーと重ならないよう自動で下がります。
 
+# Buff Reminder
+sec_BuffReminder = バフの通知
+s_BuffReminder_Enabled = 有効
+s_BuffReminder_Enabled_d = ボスの力やミードの効果が切れそうなときに通知します。食料の通知の枠に表示され、位置と大きさは「食料の通知」で設定します。
+s_BuffReminder_ForsakenPower = ボスの力
+s_BuffReminder_ForsakenPower_d = ボスの力。自分のもの、または近くで仲間が使ったもの。
+s_BuffReminder_Meads = ミード
+s_BuffReminder_Meads_d = ミードなど、1分以上のバフを得るために飲食したもの。
+s_BuffReminder_ThresholdSeconds = 通知する残り秒
+s_BuffReminder_ThresholdSeconds_d = 通知が出るときの残り秒数。バフが切れるまでカウントダウンします。
+s_BuffReminder_Sound = サウンド
+s_BuffReminder_Sound_d = 通知のたびに下がる音の小さなチャイムを鳴らします。
+s_BuffReminder_SoundVolume = サウンド音量
+s_BuffReminder_SoundVolume_d = チャイムの音量。ゲーム本体の音量に上乗せされます。
+s_BuffReminder_SoundVolume_w = 「サウンド」がオンのとき有効。
+
 # Build Materials
 sec_BuildMaterials = 建設資材
 s_BuildMaterials_Enabled = 有効

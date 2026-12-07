@@ -51,6 +51,7 @@ namespace KroolWorldUI
             WeightDisplay.BindConfig(config);
             FoodDecay.BindConfig(config);
             FoodCallout.BindConfig(config);
+            BuffReminder.BindConfig(config);
             BuildMaterials.BindConfig(config);
             BuildSupport.BindConfig(config);
             CraftingTabs.BindConfig(config);

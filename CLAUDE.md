@@ -112,7 +112,9 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   food column: icon beside the fork, a clone of the health bar rising above it), the food
   decay segments (FoodDecay: children of Hud.m_healthBarRoot and of the stamina/eitr bars' inner "Stamina" rect, the parent of m_staminaBar2Slow / m_eitrBarSlow, past the far end; those panels hide when full and the segment hides with them). Below the hotbar is the
   raven tutorial text area: the owner saw overlap there, avoid it. Food reminder toast:
-  top-center (0.5, 0.84), pushed below Hud.m_eventBar (raid banner) when that is up. Save
+  top-center (0.5, 0.84), pushed below Hud.m_eventBar (raid banner) when that is up. The Buff
+  Reminder (0.19.0) adds its rows to that same box (FoodCalloutHud), which runs while either
+  feature is on and is always placed and sized by the Food Reminder settings. Save
   countdown: centered at (0.5, 0.72), below the food toast. Rested countdown: a child of Hud.m_statusEffectListRoot placed above the Resting icon's name label (owner: not center-screen, timer only, above the buff not beside it).
   Compass: top center of Hud.m_rootObject (8 px down, about 74 px tall), pushed below Hud.m_eventBar when
   that is up. It stays put for a boss bar (owner, 2026-11-10: they do not collide).
@@ -195,6 +197,13 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   assembly_guiutils.dll.
 - Food health decays: Player.UpdateFood sets each food's health to max x (time/burn)^0.3, and
   Food.CanEatAgain() is time < burn/2. Vanilla, not a mod.
+- Buffs: Player.CanConsumeItem refuses an item while its m_consumeStatusEffect, or any effect of the
+  same m_category, is on, so a mead cannot be topped up early. Player.ActivateGuardianPower puts the
+  user's GP_ effect on every player within 10 m and starts only the user's cooldown. A status effect's
+  time left is GetRemaningTime() (sic), m_ttl minus elapsed; m_ttl 0 means no end. Restore meads
+  (healing, stamina, eitr) heal over m_*OverTimeDuration (a minor healing mead: 10 s) but stay on
+  for the whole m_ttl (2 min) as their cooldown, so BuffReminder.IsCooldown skips an SE_Stats whose
+  restore ends more than a second before its m_ttl; it also needs m_ttl of 60 s or more.
 - Sounds are synthesized at runtime (AudioClip.Create) and routed to AudioMan.m_guiMixer so they
   follow the game's volume. Keep them short and quiet; the owner asked for non-annoying.
 - Skill XP bars are built from plain Images plus TMP text cloned from Hud.m_healthText (no

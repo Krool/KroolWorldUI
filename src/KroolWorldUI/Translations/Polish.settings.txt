@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Środek okienka. 0 to lewa krawędź ekranu, 1 prawa.
 s_FoodReminder_AnchorY = Kotwica Y
 s_FoodReminder_AnchorY_d = Góra okienka. 0 to dół ekranu, 1 góra. Samo zjeżdża niżej, żeby nie zasłaniać paska najazdu.
 
+# Buff Reminder
+sec_BuffReminder = Przypomnienia o efektach
+s_BuffReminder_Enabled = Włączone
+s_BuffReminder_Enabled_d = Przypomina, gdy moc bossa lub miód pitny zaraz się skończy. Pokazuje się w okienku przypomnień o jedzeniu; położenie i rozmiar ustawisz w „Przypomnienia o jedzeniu”.
+s_BuffReminder_ForsakenPower = Moc bossa
+s_BuffReminder_ForsakenPower_d = Moc bossa, twoja lub ta, której przyjaciel użył blisko ciebie.
+s_BuffReminder_Meads = Miody pitne
+s_BuffReminder_Meads_d = Miody pitne i wszystko inne, co jesz lub pijesz dla efektu na minutę lub dłużej.
+s_BuffReminder_ThresholdSeconds = Próg (s)
+s_BuffReminder_ThresholdSeconds_d = Sekundy do końca, gdy pojawia się przypomnienie. Odlicza do końca efektu.
+s_BuffReminder_Sound = Dźwięk
+s_BuffReminder_Sound_d = Cichy opadający dzwonek przy każdym przypomnieniu.
+s_BuffReminder_SoundVolume = Głośność dźwięku
+s_BuffReminder_SoundVolume_d = Głośność dzwonka, nakładana na głośność gry.
+s_BuffReminder_SoundVolume_w = Działa, gdy włączone: Dźwięk.
+
 # Build Materials
 sec_BuildMaterials = Materiały budowlane
 s_BuildMaterials_Enabled = Włączone

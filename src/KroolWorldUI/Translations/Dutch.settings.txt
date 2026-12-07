@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = Midden van het vak. 0 is de linkerkant van het scherm
 s_FoodReminder_AnchorY = Anker Y
 s_FoodReminder_AnchorY_d = Bovenkant van het vak. 0 is de onderkant van het scherm, 1 de bovenkant. Schuift vanzelf omlaag voor de aanvalsbanner.
 
+# Buff Reminder
+sec_BuffReminder = Buffherinnering
+s_BuffReminder_Enabled = Ingeschakeld
+s_BuffReminder_Enabled_d = Herinnert je wanneer de bosskracht of een mede bijna op is. Verschijnt in het vak van de voedselherinnering; plaats en grootte stel je in onder ‘Voedselherinnering’.
+s_BuffReminder_ForsakenPower = Bosskracht
+s_BuffReminder_ForsakenPower_d = De bosskracht, die van jou of een die een vriend bij je in de buurt gebruikte.
+s_BuffReminder_Meads = Mede
+s_BuffReminder_Meads_d = Mede, en al het andere dat je eet of drinkt voor een buff van een minuut of langer.
+s_BuffReminder_ThresholdSeconds = Drempel (sec)
+s_BuffReminder_ThresholdSeconds_d = Seconden over wanneer de herinnering verschijnt. Hij telt af tot de buff afloopt.
+s_BuffReminder_Sound = Geluid
+s_BuffReminder_Sound_d = Een zacht dalend belletje bij elke herinnering.
+s_BuffReminder_SoundVolume = Geluidsvolume
+s_BuffReminder_SoundVolume_d = Volume van het belletje, bovenop het volume van het spel.
+s_BuffReminder_SoundVolume_w = Gebruikt als Geluid aan staat.
+
 # Build Materials
 sec_BuildMaterials = Bouwmaterialen
 s_BuildMaterials_Enabled = Ingeschakeld

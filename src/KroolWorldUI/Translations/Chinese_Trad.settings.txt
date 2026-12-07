@@ -206,6 +206,22 @@ s_FoodReminder_AnchorX_d = 框的中心。0 為畫面左側，1 為右側。
 s_FoodReminder_AnchorY = 錨點Y
 s_FoodReminder_AnchorY_d = 框的頂部。0 為畫面底部，1 為頂部。會自動下移以避開突襲橫幅。
 
+# Buff Reminder
+sec_BuffReminder = 增益提醒
+s_BuffReminder_Enabled = 啟用
+s_BuffReminder_Enabled_d = 首領之力或蜂蜜酒即將結束時提醒。顯示在食物提醒的框中，在「食物提醒」中調整位置和大小。
+s_BuffReminder_ForsakenPower = 首領之力
+s_BuffReminder_ForsakenPower_d = 首領之力，你自己的或朋友在你附近使用的。
+s_BuffReminder_Meads = 蜂蜜酒
+s_BuffReminder_Meads_d = 蜂蜜酒，以及其他吃下或喝下後提供一分鐘以上增益的物品。
+s_BuffReminder_ThresholdSeconds = 提醒秒數
+s_BuffReminder_ThresholdSeconds_d = 剩餘多少秒時出現提醒。提醒會倒數到增益結束。
+s_BuffReminder_Sound = 音效
+s_BuffReminder_Sound_d = 每次提醒時響起輕柔的下行提示音。
+s_BuffReminder_SoundVolume = 音效音量
+s_BuffReminder_SoundVolume_d = 提示音音量，疊加在遊戲自身的音量之上。
+s_BuffReminder_SoundVolume_w = 「音效」開啟時生效。
+
 # Build Materials
 sec_BuildMaterials = 建造材料
 s_BuildMaterials_Enabled = 啟用
