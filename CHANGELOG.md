@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.1
+
+- New recipes: a brand-new character's first recipes now get dots. Before, everything it had picked up by the time you first opened a menu counted as seen.
+- New recipes: a menu that opens with the cursor already over a new recipe or piece no longer clears its dot after half a second, and neither does a list scrolling under a still cursor. The pointer has to move onto it.
+- New recipes: a dot now fades out when your look counts, so you can see it land. While a recipe or piece is new, and for the rest of the session after you look at it, its description starts with the game's own "New crafting recipe" or "New build piece" line, in every language the game has.
+
 ## 0.20.0
 
 - **New recipes (new, on by default):** a gold dot marks each recipe and build piece you have unlocked but not looked at yet. In crafting, the new recipe's row glows and the crafting tab holding it gets a dot, with how many are new when you point at the tab. In the build menu, the category on the left and the tab at the top that hold a new piece get a dot too. Rest the pointer on it for a moment, click it, craft it, or move onto it with a controller, and the dot goes; scrolling past it doesn't count.

@@ -127,8 +127,9 @@ Later in the game the crafting lists and the build menu get long, and it's hard 
 
 - **Crafting:** a dot on the new recipe's icon and a soft gold glow along its row, at every station and in hand crafting. With Crafting tabs on, the tab that holds it gets a dot too, and pointing at the tab says how many are new.
 - **Build menu:** a dot on each new piece, and on the category on the left and the tab at the top that hold it.
-- Rest the pointer on it for a moment, click it, craft it, or move onto it with a controller, and its dot goes. Scrolling past or sweeping across doesn't count, and neither does the game selecting the first row by itself.
-- The first time you play a character with this, everything it already knows counts as seen. Only what you unlock from then on gets a dot.
+- Move the pointer onto it and rest a moment, click it, craft it, or move onto it with a controller, and its dot fades out. Sweeping across doesn't count, and neither does a menu opening or a list scrolling under a still pointer, or the game selecting the first row by itself.
+- While a recipe or piece is new, and for the rest of the session after you look at it, its description starts with the game's own **New crafting recipe** or **New build piece** line.
+- The first time you play an existing character with this, everything it already knows counts as seen, so only what you unlock from then on gets a dot. A new character starts with nothing seen, so its first recipes get dots too.
 - What each character has seen is kept in a small file in `BepInEx/config/KroolWorldUI`. Nothing in your save changes.
 
 ## Food decay

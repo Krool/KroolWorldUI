@@ -16,14 +16,17 @@ namespace KroolWorldUI.Features
     /// <summary>
     /// A gold dot on recipes and build pieces the character has learned but not looked at yet: on
     /// the crafting list's rows (and the crafting tabs that hold them), and on the build menu's
-    /// pieces, tags and tabs. Resting the pointer on one, moving a controller's selection onto it,
-    /// clicking it or crafting it clears it.
+    /// pieces, tags and tabs. Pointing at one and resting there, moving a controller's selection onto
+    /// it, clicking it or crafting it clears it, with a short fade. The description of a recipe or
+    /// piece that is new, or was looked at this session, opens with the game's own unlock line
+    /// ("New crafting recipe", "New build piece"), which says what the dot meant.
     ///
     /// "Learned" is the game's own list (Player.m_knownRecipes: item names for recipes, piece names
     /// for pieces), the one behind its "New recipe" message. What has been looked at is kept per
     /// character in the mod's own file, BepInEx/config/KroolWorldUI/seen_name_id.txt. The first
-    /// time a character is seen, everything it already knows counts as looked at, so only what it
-    /// learns from then on gets a dot. Nothing of the game's is written.
+    /// time a character is loaded, everything it already knows counts as looked at, so only what it
+    /// learns from then on gets a dot; a brand new character knows nothing yet, so its first recipes
+    /// get dots too. Nothing of the game's is written.
     /// </summary>
     internal static class NewRecipes
     {
@@ -48,6 +51,8 @@ namespace KroolWorldUI.Features
         private static HashSet<string> _seen;  // null until read for the current character
         private static bool _dead;             // the character's list could not be made: no dots for it
         private static AccessTools.FieldRef<Player, HashSet<string>> _known;
+        // Looked at this session: their descriptions still say "New" until the player logs off.
+        private static readonly HashSet<string> _session = new HashSet<string>(StringComparer.Ordinal);
 
         internal static bool IsNew(Recipe recipe) =>
             recipe != null && recipe.m_item != null && IsNew(recipe.m_item.m_itemData?.m_shared?.m_name);
@@ -67,25 +72,32 @@ namespace KroolWorldUI.Features
             return _seen != null && !_seen.Contains(token) && player.IsRecipeKnown(token);
         }
 
+        /// <summary>New, or looked at earlier this session.</summary>
+        private static bool IsFresh(string token) =>
+            IsNew(token) || (Enabled.Value && token != null && _session.Contains(token));
+
         /// <summary>Records a recipe or piece as looked at; true when it was new.</summary>
         private static bool Mark(string token)
         {
             if (!IsNew(token) || !_seen.Add(token))
                 return false;
+            _session.Add(token);
             Save();
             return true;
         }
 
-        // Read right after the game loads the character, before anything can be learned this session.
-        [HarmonyPatch(typeof(Player), nameof(Player.Load))]
+        // Read as soon as the game has loaded the character (or, for a brand new one, given it its
+        // starting items), before anything can be learned this session. Player.Load alone would miss
+        // a new character: the game never calls it for one.
+        [HarmonyPatch(typeof(PlayerProfile), nameof(PlayerProfile.LoadPlayerData))]
         private static class Loaded
         {
-            private static void Postfix(Player __instance)
+            private static void Postfix(Player player)
             {
                 try
                 {
-                    if (Enabled.Value && ReferenceEquals(__instance, Player.m_localPlayer))
-                        Sync(__instance);
+                    if (Enabled.Value && player != null && ReferenceEquals(player, Player.m_localPlayer))
+                        Sync(player);
                 }
                 catch (Exception e)
                 {
@@ -104,6 +116,8 @@ namespace KroolWorldUI.Features
             var profile = Game.instance?.GetPlayerProfile();
             if (profile == null || (ReferenceEquals(profile, _profile) && (_seen != null || _dead)))
                 return;
+            if (!ReferenceEquals(profile, _profile))
+                _session.Clear();
             _profile = profile;
             _seen = null;
             _path = null;
@@ -192,9 +206,9 @@ namespace KroolWorldUI.Features
         {
             try
             {
-                RefreshRows();
+                RefreshRows(false);
                 if (Hud.instance != null && Hud.instance.m_buildUi != null && Hud.instance.m_buildUi.gameObject.activeSelf)
-                    RefreshBuild(Hud.instance.m_buildUi);
+                    RefreshBuild(Hud.instance.m_buildUi, false);
             }
             catch (Exception e)
             {
@@ -224,6 +238,112 @@ namespace KroolWorldUI.Features
             rt.anchoredPosition = offset;
             img.transform.SetAsLastSibling();
             return img;
+        }
+
+        /// <summary>
+        /// Shows or hides a dot (or a row's glow). With <paramref name="animate"/>, hiding plays a short
+        /// swell and fade first, so a look visibly lands; anything else is at once.
+        /// </summary>
+        internal static void SetMark(GameObject mark, bool on, bool animate, bool swell = true)
+        {
+            if (mark == null)
+                return;
+            var vanish = mark.GetComponent<Vanish>();
+            if (on || !animate || !mark.activeInHierarchy)
+            {
+                if (vanish != null)
+                    vanish.Stop();
+                if (mark.activeSelf != on)
+                    mark.SetActive(on);
+                return;
+            }
+            if (vanish != null && vanish.Playing)
+                return;
+            (vanish != null ? vanish : mark.AddComponent<Vanish>()).Play(swell);
+        }
+
+        /// <summary>A mark playing out: it swells a little and fades, then hides.</summary>
+        private sealed class Vanish : MonoBehaviour
+        {
+            private const float Length = 0.3f;
+            private Graphic _graphic;
+            private float _alpha = 1f;   // the graphic's own alpha, put back after
+            private float _since = -1f;  // playing since; -1 when not
+            private bool _swell;
+            private bool _hideNext;      // its panel closed mid-play: hide it on the next frame it is shown
+
+            internal bool Playing => _since >= 0f;
+
+            internal void Play(bool swell)
+            {
+                if (_graphic == null)
+                    _graphic = GetComponent<Graphic>();
+                if (_graphic == null)
+                {
+                    gameObject.SetActive(false);
+                    return;
+                }
+                if (!Playing && !_hideNext)
+                    _alpha = _graphic.color.a;
+                _swell = swell;
+                _hideNext = false;
+                _since = Time.unscaledTime;
+            }
+
+            /// <summary>Back to its full look, at once.</summary>
+            internal void Stop()
+            {
+                if (Playing || _hideNext)
+                {
+                    SetAlpha(_alpha);
+                    transform.localScale = Vector3.one;
+                }
+                _since = -1f;
+                _hideNext = false;
+            }
+
+            private void Update()
+            {
+                if (_hideNext)
+                {
+                    Stop();
+                    gameObject.SetActive(false);
+                    return;
+                }
+                if (!Playing)
+                    return;
+                float t = (Time.unscaledTime - _since) / Length;
+                if (t >= 1f)
+                {
+                    Stop();
+                    gameObject.SetActive(false);
+                    return;
+                }
+                float left = 1f - t;
+                SetAlpha(_alpha * left * left);
+                if (_swell)
+                    transform.localScale = Vector3.one * (1f + 0.5f * t);
+            }
+
+            // Closed mid-play: it ends hidden, without flashing back first.
+            private void OnDisable()
+            {
+                if (!Playing)
+                    return;
+                _since = -1f;
+                _hideNext = true;
+                SetAlpha(0f);
+                transform.localScale = Vector3.one;
+            }
+
+            private void SetAlpha(float a)
+            {
+                if (_graphic == null)
+                    return;
+                var c = _graphic.color;
+                c.a = a;
+                _graphic.color = c;
+            }
         }
 
         // Kept for the whole game: two tiny textures, shared by every dot.
@@ -289,9 +409,51 @@ namespace KroolWorldUI.Features
 
         /// <summary>
         /// How long the pointer (or a controller's selection) must rest on something before it counts
-        /// as looked at. Rows scrolling past under a still mouse, or a sweep across the grid, stay new.
+        /// as looked at. A sweep across the grid stays new.
         /// </summary>
         private const float Dwell = 0.4f;
+
+        /// <summary>
+        /// Pixels the mouse must travel over something that came under it while still before a rest
+        /// starts: a hand settling on the mouse is not a look.
+        /// </summary>
+        private const float Nudge = 6f;
+
+        private static int _travelFrame = -1;
+        private static float _travel;
+
+        /// <summary>
+        /// How far the mouse moved this frame (a touch counts as a deliberate point). Something can
+        /// come under a still pointer without a look: a menu opens with the cursor already on it, a list
+        /// scrolls or is rebuilt under it. A rest starts when the pointer moves onto the thing, or once
+        /// it has moved <see cref="Nudge"/> pixels over it.
+        /// </summary>
+        private static float PointerTravel()
+        {
+            int frame = Time.frameCount;
+            if (frame != _travelFrame)
+            {
+                _travelFrame = frame;
+                try
+                {
+                    _travel = ZInput.IsTouchActive() ? Nudge : ZInput.GetMouseDelta().magnitude;
+                }
+                catch
+                {
+                    _travel = 0f;
+                }
+            }
+            return _travel;
+        }
+
+        // The description opens with the game's own unlock line, in the dot's gold.
+        private const string Gold = "#FFD159";
+
+        private static string WithLine(string token, string english, string description)
+        {
+            string line = $"<color={Gold}>{L10n.Game(token, english)}</color>";
+            return string.IsNullOrEmpty(description) ? line : line + "\n" + description;
+        }
 
         // ------------------------------------------------------------------ crafting list
 
@@ -301,28 +463,42 @@ namespace KroolWorldUI.Features
             public string Token;
             public GameObject Dot;
             public GameObject Wash;
-            private float _enter = -1f;
+            private bool _over;
+            private float _since = -1f; // resting since; -1 while the pointer has not moved over the row
+            private float _moved;       // mouse travel over the row while waiting
 
-            public void OnPointerEnter(PointerEventData data) => _enter = Time.unscaledTime;
+            public void OnPointerEnter(PointerEventData data)
+            {
+                _over = true;
+                _moved = 0f;
+                _since = PointerTravel() > 0f ? Time.unscaledTime : -1f;
+            }
 
-            public void OnPointerExit(PointerEventData data) => _enter = -1f;
+            public void OnPointerExit(PointerEventData data) => _over = false;
 
-            private void OnDisable() => _enter = -1f;
+            private void OnDisable() => _over = false;
 
             private void Update()
             {
-                if (_enter < 0f || Time.unscaledTime - _enter < Dwell)
+                if (!_over)
                     return;
-                _enter = -1f;
+                if (_since < 0f)
+                {
+                    _moved += PointerTravel();
+                    if (_moved >= Nudge)
+                        _since = Time.unscaledTime;
+                    return;
+                }
+                if (Time.unscaledTime - _since < Dwell)
+                    return;
+                _over = false;
                 Seen(Token);
             }
 
-            internal void Show(bool on)
+            internal void Show(bool on, bool animate)
             {
-                if (Dot != null && Dot.activeSelf != on)
-                    Dot.SetActive(on);
-                if (Wash != null && Wash.activeSelf != on)
-                    Wash.SetActive(on);
+                SetMark(Dot, on, animate);
+                SetMark(Wash, on, animate, swell: false);
             }
         }
 
@@ -330,6 +506,7 @@ namespace KroolWorldUI.Features
         private static FieldInfo _selected;
         private static PropertyInfo _pRecipe, _pItem, _pElement;
         private static bool _rowsBroken;
+        private static bool _detailsBroken;
 
         private static bool BindRows()
         {
@@ -382,7 +559,7 @@ namespace KroolWorldUI.Features
 
         private static void MarkRow(GameObject element, string token)
         {
-            if (element == null)
+            if (element == null || element.GetComponent<RowMark>() != null)
                 return;
             var mark = element.AddComponent<RowMark>();
             mark.Token = token;
@@ -488,6 +665,35 @@ namespace KroolWorldUI.Features
                 || ZInput.GetButtonDown("JoyLStickUp") || ZInput.GetButtonDown("JoyDPadUp");
         }
 
+        /// <summary>
+        /// The selected recipe's description opens with the game's "New crafting recipe" while it is
+        /// new and for the rest of the session once looked at. The game writes the text every frame
+        /// while the panel is open, so this adds the line every frame too.
+        /// </summary>
+        [HarmonyPatch(typeof(InventoryGui), "UpdateRecipe")]
+        private static class RecipeDetails
+        {
+            private static void Postfix(InventoryGui __instance)
+            {
+                if (_detailsBroken || !Enabled.Value)
+                    return;
+                try
+                {
+                    var text = __instance.m_recipeDecription;
+                    if (text == null || !text.enabled || !BindRows())
+                        return;
+                    string token = TokenOf(_selected.GetValue(__instance));
+                    if (token != null && IsFresh(token))
+                        text.text = WithLine("$msg_newrecipe", "New crafting recipe", text.text);
+                }
+                catch (Exception e)
+                {
+                    _detailsBroken = true; // every frame otherwise: once is enough to report
+                    Plugin.Log.LogError($"New recipes (recipe details): {e}");
+                }
+            }
+        }
+
         private static void SeenSelected(InventoryGui gui)
         {
             try
@@ -518,7 +724,7 @@ namespace KroolWorldUI.Features
             try
             {
                 if (Mark(token))
-                    RefreshRows();
+                    RefreshRows(true);
             }
             catch (Exception e)
             {
@@ -527,22 +733,25 @@ namespace KroolWorldUI.Features
         }
 
         /// <summary>Clears the marks of rows now seen (two recipes can make the same item), and the tabs'.</summary>
-        private static void RefreshRows()
+        private static void RefreshRows(bool animate)
         {
             var gui = InventoryGui.instance;
             if (gui != null && gui.m_recipeListRoot != null)
                 foreach (var mark in gui.m_recipeListRoot.GetComponentsInChildren<RowMark>(true))
-                    mark.Show(IsNew(mark.Token));
-            CraftingTabs.RefreshNew();
+                    mark.Show(IsNew(mark.Token), animate);
+            CraftingTabs.RefreshNew(animate);
         }
 
         // ------------------------------------------------------------------ build menu
 
         private static bool _buildBroken;
+        private static bool _pieceDetailsBroken;
         private static int _auto;                    // inside the game's own selecting
+        private static int _navigating;              // inside a controller's move onto a piece
         private static BuildUiPieceButton _candidate; // the new piece the pointer or selection is resting on
         private static Piece _candidatePiece;         // its piece then (buttons are pooled)
-        private static float _candidateSince;
+        private static float _candidateSince;         // resting since; -1 while the pointer has not moved onto it
+        private static float _candidateMoved;         // mouse travel over it while waiting
         private static PieceTable _scratch;           // a stand-in tool holding only the new pieces
         private static AccessTools.FieldRef<BuildUi, List<BuildUiPieceButton>> _pieceButtons;
         private static AccessTools.FieldRef<BuildUi, List<BuildUiTagButton>> _tagButtons;
@@ -591,7 +800,7 @@ namespace KroolWorldUI.Features
             {
                 try
                 {
-                    PieceDot(__instance, IsNew(__instance.Piece));
+                    PieceDot(__instance, IsNew(__instance.Piece), false);
                 }
                 catch (Exception e)
                 {
@@ -629,6 +838,21 @@ namespace KroolWorldUI.Features
             }
         }
 
+        // A controller moving onto a piece (or the right trigger jumping to the first): a deliberate
+        // move, with no mouse movement to show for it.
+        [HarmonyPatch(typeof(BuildUi), nameof(BuildUi.OnNavigatedToPieceButton))]
+        private static class Navigated
+        {
+            private static void Prefix() => _navigating++;
+
+            private static Exception Finalizer(Exception __exception)
+            {
+                if (_navigating > 0)
+                    _navigating--;
+                return __exception;
+            }
+        }
+
         // Called for the mouse pointing at a piece and for a controller moving onto one; the look counts
         // once it rests there (BuildUi.Update below).
         [HarmonyPatch(typeof(BuildUi), nameof(BuildUi.OnHoverPiece))]
@@ -638,10 +862,23 @@ namespace KroolWorldUI.Features
             {
                 try
                 {
-                    bool wanted = _auto == 0 && button != null && IsNew(button.Piece);
-                    _candidate = wanted ? button : null;
-                    _candidatePiece = wanted ? button.Piece : null;
-                    _candidateSince = Time.unscaledTime;
+                    if (_auto > 0 || button == null || !IsNew(button.Piece))
+                    {
+                        _candidate = null;
+                        return;
+                    }
+                    bool moved = _navigating > 0 || PointerTravel() > 0f;
+                    // The game hovers the same piece more than once as it selects it: keep the rest going.
+                    if (ReferenceEquals(button, _candidate) && button.Piece == _candidatePiece)
+                    {
+                        if (_candidateSince < 0f && moved)
+                            _candidateSince = Time.unscaledTime;
+                        return;
+                    }
+                    _candidate = button;
+                    _candidatePiece = button.Piece;
+                    _candidateSince = moved ? Time.unscaledTime : -1f;
+                    _candidateMoved = 0f;
                 }
                 catch (Exception e)
                 {
@@ -662,7 +899,7 @@ namespace KroolWorldUI.Features
                 {
                     _candidate = null;
                     if (IsNew(piece) && Mark(piece.m_name))
-                        RefreshBuild(__instance);
+                        RefreshBuild(__instance, false);
                 }
                 catch (Exception e)
                 {
@@ -686,12 +923,20 @@ namespace KroolWorldUI.Features
                         _candidate = null;
                         return;
                     }
+                    if (_candidateSince < 0f)
+                    {
+                        // Under the pointer without it moving there (the menu opened under it).
+                        _candidateMoved += PointerTravel();
+                        if (_candidateMoved >= Nudge)
+                            _candidateSince = Time.unscaledTime;
+                        return;
+                    }
                     if (Time.unscaledTime - _candidateSince < Dwell)
                         return;
                     var piece = _candidatePiece;
                     _candidate = null;
                     if (IsNew(piece) && Mark(piece.m_name))
-                        RefreshBuild(__instance);
+                        RefreshBuild(__instance, true);
                 }
                 catch (Exception e)
                 {
@@ -709,7 +954,7 @@ namespace KroolWorldUI.Features
             {
                 try
                 {
-                    RefreshTags(__instance);
+                    RefreshTags(__instance, false);
                 }
                 catch (Exception e)
                 {
@@ -718,14 +963,46 @@ namespace KroolWorldUI.Features
             }
         }
 
-        private static void RefreshBuild(BuildUi ui)
+        /// <summary>
+        /// While the build menu is open, the piece's description opens with the game's "New build piece"
+        /// (or "New dish") while it is new and for the rest of the session once looked at. The game
+        /// writes the text every frame, so this adds the line every frame too.
+        /// </summary>
+        [HarmonyPatch(typeof(Hud), "SetupPieceInfo")]
+        private static class PieceDetails
+        {
+            private static void Postfix(Hud __instance, Piece piece)
+            {
+                if (piece == null || _pieceDetailsBroken || !Enabled.Value)
+                    return;
+                try
+                {
+                    var text = __instance.m_pieceDescription;
+                    if (text == null || !Hud.IsPieceSelectionVisible() || piece.m_repairPiece || piece.m_removePiece
+                        || !IsFresh(piece.m_name))
+                        return;
+                    bool dish = piece.m_category == Piece.PieceCategory.Food || piece.m_category == Piece.PieceCategory.Meads
+                        || piece.m_category == Piece.PieceCategory.Feasts;
+                    text.text = dish
+                        ? WithLine("$msg_newdish", "New dish", text.text)
+                        : WithLine("$msg_newpiece", "New build piece", text.text);
+                }
+                catch (Exception e)
+                {
+                    _pieceDetailsBroken = true; // every frame otherwise: once is enough to report
+                    Plugin.Log.LogError($"New recipes (piece details): {e}");
+                }
+            }
+        }
+
+        private static void RefreshBuild(BuildUi ui, bool animate)
         {
             if (!BindBuild())
                 return;
             foreach (var button in _pieceButtons(ui))
                 if (button != null)
-                    PieceDot(button, IsNew(button.Piece));
-            RefreshTags(ui);
+                    PieceDot(button, IsNew(button.Piece), animate);
+            RefreshTags(ui, animate);
         }
 
         /// <summary>
@@ -733,7 +1010,7 @@ namespace KroolWorldUI.Features
         /// holding only the new pieces, so a tag costs a look at those few, not at the whole tool
         /// (By Material reads every piece's materials).
         /// </summary>
-        private static void RefreshTags(BuildUi ui)
+        private static void RefreshTags(BuildUi ui, bool animate)
         {
             if (!BindBuild())
                 return;
@@ -746,16 +1023,16 @@ namespace KroolWorldUI.Features
                 var tabs = _tabButtons(ui);
                 for (int i = 0; i < tabs.Count; i++)
                     if (tabs[i] != null)
-                        CornerDot(tabs[i].transform, any && i < lists.Count && Holds(lists[i], -1, fresh), 14f, new Vector2(1f, 1f), new Vector2(-9f, -9f));
+                        CornerDot(tabs[i].transform, any && i < lists.Count && Holds(lists[i], -1, fresh), animate, 14f, new Vector2(1f, 1f), new Vector2(-9f, -9f));
 
                 int current = _currentList(ui);
                 var list = any && current >= 0 && current < lists.Count ? lists[current] : null;
                 var all = _allTagsButton(ui);
                 if (all != null)
-                    CornerDot(all.transform, list != null && Holds(list, -1, fresh), 14f, new Vector2(1f, 0.5f), new Vector2(-12f, 0f));
+                    CornerDot(all.transform, list != null && Holds(list, -1, fresh), animate, 14f, new Vector2(1f, 0.5f), new Vector2(-12f, 0f));
                 foreach (var tag in _tagButtons(ui))
                     if (tag != null)
-                        CornerDot(tag.transform, list != null && Holds(list, tag.m_tagId, fresh), 14f, new Vector2(1f, 0.5f), new Vector2(-12f, 0f));
+                        CornerDot(tag.transform, list != null && Holds(list, tag.m_tagId, fresh), animate, 14f, new Vector2(1f, 0.5f), new Vector2(-12f, 0f));
             }
             finally
             {
@@ -798,7 +1075,7 @@ namespace KroolWorldUI.Features
         }
 
         /// <summary>The piece button's dot, in the top corner away from its favorite star.</summary>
-        private static void PieceDot(BuildUiPieceButton button, bool on)
+        private static void PieceDot(BuildUiPieceButton button, bool on, bool animate)
         {
             var dot = button.transform.Find(DotName);
             if (dot == null)
@@ -816,12 +1093,12 @@ namespace KroolWorldUI.Features
                 }
                 dot = NewDot(button.transform, 18f, new Vector2(corner, 1f), new Vector2(corner > 0f ? -8f : 8f, -8f)).transform;
             }
-            dot.SetAsLastSibling();
-            if (dot.gameObject.activeSelf != on)
-                dot.gameObject.SetActive(on);
+            if (on)
+                dot.SetAsLastSibling();
+            SetMark(dot.gameObject, on, animate);
         }
 
-        private static void CornerDot(Transform parent, bool on, float size, Vector2 anchor, Vector2 offset)
+        private static void CornerDot(Transform parent, bool on, bool animate, float size, Vector2 anchor, Vector2 offset)
         {
             var dot = parent.Find(DotName);
             if (dot == null)
@@ -830,9 +1107,9 @@ namespace KroolWorldUI.Features
                     return;
                 dot = NewDot(parent, size, anchor, offset).transform;
             }
-            dot.SetAsLastSibling();
-            if (dot.gameObject.activeSelf != on)
-                dot.gameObject.SetActive(on);
+            if (on)
+                dot.SetAsLastSibling();
+            SetMark(dot.gameObject, on, animate);
         }
     }
 }

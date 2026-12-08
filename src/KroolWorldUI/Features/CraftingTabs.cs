@@ -459,7 +459,7 @@ namespace KroolWorldUI.Features
             }
         }
 
-        private static void UpdateSlots()
+        private static void UpdateSlots(bool animate = false)
         {
             if (_slots == null || _bar == null)
                 return;
@@ -482,8 +482,8 @@ namespace KroolWorldUI.Features
                 rt.sizeDelta = new Vector2(w, BarHeight);
                 slot.Selected.enabled = slot.Category == _current;
                 int fresh = _newCounts[(int)slot.Category];
-                if (slot.NewDot != null && slot.NewDot.gameObject.activeSelf != fresh > 0)
-                    slot.NewDot.gameObject.SetActive(fresh > 0);
+                if (slot.NewDot != null)
+                    NewRecipes.SetMark(slot.NewDot.gameObject, fresh > 0, animate);
                 if (slot.Tooltip != null)
                 {
                     slot.Tooltip.m_topic = "";
@@ -506,12 +506,12 @@ namespace KroolWorldUI.Features
         }
 
         /// <summary>After a recipe was looked at: the tabs' dots and counts again, without rebuilding the list.</summary>
-        internal static void RefreshNew()
+        internal static void RefreshNew(bool animate)
         {
             try
             {
                 CountNew();
-                UpdateSlots();
+                UpdateSlots(animate);
             }
             catch (Exception e)
             {

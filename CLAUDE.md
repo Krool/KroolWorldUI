@@ -21,8 +21,9 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   skip (a version that meets another format leaves the file alone and keeps recaps for the session only).
   NewRecipes (0.20.0; owner asked for marks on unseen recipes 2026-12-08) writes `seen_<name>_<playerID>.txt`
   in the same folder: a `KroolWorldUI seen 1` header, then the Player.m_knownRecipes names (item names for
-  recipes, piece names for pieces) the player has pointed at. Made from everything known at the first
-  Player.Load with no file, so an existing character gets no flood of dots. Another version's header: left
+  recipes, piece names for pieces) the player has pointed at. Made from everything known at
+  PlayerProfile.LoadPlayerData with no file, so an existing character gets no flood of dots (not Player.Load:
+  the game never calls it for a brand new character, whose list then starts near empty). Another version's header: left
   alone, session-only list (this session's unlocks still get dots). Empty or damaged: copied to .bad, made again.
   Not testable in game by an agent: the store's Open/Save/Read/Write are plain file code, so check them from a
   console project that references the built DLL (name its assembly `SettingsDoc` for InternalsVisibleTo; the
@@ -204,7 +205,13 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   Favorites; GetAvailablePiecesWithTag(-1) is a whole list). BuildUi.OnHoverPiece fires for mouse hover
   and controller moves, and also from the game's own selecting (OpenBuildMenu, and SelectFirstAvailableButton
   from Update on a controller in a list without tags), which NewRecipes ignores. A look counts after 0.4 s
-  of rest (Unity sends pointer enter to rows scrolling under a still cursor). Crafting on a controller:
+  of rest. With the mouse the rest starts when the pointer moves onto the thing (ZInput.GetMouseDelta
+  nonzero that frame) or after 6 px of travel over it: Unity sends pointer enter to rows scrolled or
+  rebuilt under a still cursor, and a menu can open with the cursor already on a piece. Controller moves
+  in the build menu are told apart by BuildUi.OnNavigatedToPieceButton, which calls OnHoverPiece. The
+  gold "New crafting recipe" line is added in postfixes on InventoryGui.UpdateRecipe and
+  Hud.SetupPieceInfo, which rewrite the description every frame; with the line added TMP rebuilds that
+  text every frame while it shows (accepted: menus only). Crafting on a controller:
   only up/down presses count; CraftingTabs' D-pad left/right rebuilds the list and the game reselects row 0.
   Crafting rows are rebuilt on every UpdateRecipeList; `m_selectedRecipe` keeps its old pair (and old,
   destroyed InterfaceElement) across rebuilds when the same recipe stays selected, so go by its Recipe.
