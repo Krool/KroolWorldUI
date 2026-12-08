@@ -218,8 +218,9 @@ Press **K**, or click the armor value in your inventory (a small mark in its cor
 Stats shows each number the game uses, worked out the way the game works it out, with a small picture for everything that adds to it. Point at a picture for its name.
 
 - Max health, stamina and eitr: the base, each food, enchantments.
-- Health, stamina and eitr regen: each potion, mead, Rested, Wet or Cold. Bonuses add together; penalties such as Wet multiply the total.
-- Health per tick: what you heal every 10 seconds while you have food, which is each food's healing added up, times your health regen.
+- Health, stamina and eitr regen: each potion, mead, Rested, Wet or Cold. Bonuses add together; a penalty such as Wet multiplies everything listed before it.
+- Health per tick: what you heal every 10 seconds while you have food, which is each food's healing added up, times your health regen. Point at it for the sum worked out; while you are hurt it also shows how long until you are full.
+- Stamina and eitr per second: from slowest when the bar is nearly full to fastest when it is empty. Point at it for when it pauses (after you use stamina, while attacking, dodging, swimming or carrying too much) and slows (while blocking).
 - Movement and run speed, carry weight, and each stamina cost something changes (run, jump, attack, block, dodge, swim, sneak).
 - Armor per piece, and what hits of 25, 50, 100 and 200 leave after it.
 - Resistance to each damage type. Only the strongest resistance to a type counts, so a second fire resistance does nothing; the ones that don't count are crossed out. Epic Loot resistances add up and apply on top, up to Epic Loot's cap.

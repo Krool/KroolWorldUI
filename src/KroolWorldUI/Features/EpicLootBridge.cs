@@ -205,13 +205,12 @@ namespace KroolWorldUI.Features
         /// </summary>
         private static void AddSockets(List<Effect> list, object magic, ItemDrop.ItemData item)
         {
-            if (_sockets == null || _socketEffect == null)
+            if (_sockets == null || _socketEffect == null || !(_sockets.GetValue(magic) is IList sockets))
                 return;
-            try
+            // One socket at a time: a bad one is skipped, the rest still count.
+            for (int i = 0; i < sockets.Count; i++)
             {
-                if (!(_sockets.GetValue(magic) is IList sockets))
-                    return;
-                for (int i = 0; i < sockets.Count; i++)
+                try
                 {
                     var socket = sockets[i];
                     if (socket == null || (_socketActive != null && !(_socketActive.Invoke(socket, null) is bool on && on)))
@@ -223,12 +222,12 @@ namespace KroolWorldUI.Features
                     string source = _socketSource?.GetValue(socket) as string ?? "";
                     list.Add(new Effect { Type = TypeOf(e), Value = ValueOf(e), Item = item, Socket = source });
                 }
-            }
-            catch (Exception e)
-            {
-                if (!_socketWarned)
-                    Plugin.Log.LogWarning($"Epic Loot sockets: {e.Message}");
-                _socketWarned = true;
+                catch (Exception e)
+                {
+                    if (!_socketWarned)
+                        Plugin.Log.LogWarning($"Epic Loot socket: {(e.InnerException ?? e).Message}");
+                    _socketWarned = true;
+                }
             }
         }
 

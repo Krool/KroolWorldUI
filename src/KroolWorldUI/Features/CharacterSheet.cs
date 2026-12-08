@@ -126,7 +126,17 @@ namespace KroolWorldUI.Features
         private static Sprite SourceIcon(EpicLootBridge.Effect e)
         {
             var stone = e.Socket != null ? EpicLootBridge.SocketItem(e.Socket) : null;
-            return stone != null ? stone.GetIcon() : e.Item?.GetIcon();
+            return Icon(stone) ?? Icon(e.Item);
+        }
+
+        /// <summary>An item's picture, or null for an item with none (another mod's prefab can lack them).</summary>
+        private static Sprite Icon(ItemDrop.ItemData item)
+        {
+            var icons = item?.m_shared?.m_icons;
+            if (icons == null || icons.Length == 0)
+                return null;
+            var s = icons[Mathf.Clamp(item.m_variant, 0, icons.Length - 1)];
+            return s != null ? s : null;
         }
 
         /// <summary>Where an enchantment comes from, then Epic Loot's own line for it.</summary>
@@ -144,9 +154,9 @@ namespace KroolWorldUI.Features
 
         /// <summary>
         /// What no known source explains, shown only when it is not a rounding crumb. When the player
-        /// wears Epic Loot effects that feed this stat only some of the time (by day, while resting, at
-        /// low health, from weight...), the rest is theirs: it shows with their picture and their own
-        /// lines. Otherwise it is another mod.
+        /// wears Epic Loot effects that feed this stat by their own rules rather than a flat number (by
+        /// day, while resting, at low health, from weight or another stat...), the rest is most likely
+        /// theirs: it shows with their picture and their own lines. Otherwise it is another mod.
         /// </summary>
         private static void AddRest(StatRow row, float rest, Func<float, string> format, float threshold, bool lowerIsBetter = false,
             List<EpicLootBridge.Effect> el = null, string[] extras = null)
@@ -159,7 +169,10 @@ namespace KroolWorldUI.Features
                 row.Chips.Add(Chip(null, format(rest), L10n.T("stats_other_mods"), Signed(rest, lowerIsBetter)));
                 return;
             }
-            row.Chips.Add(Chip(SourceIcon(from[0]), format(rest), string.Join("\n\n", from.Select(SourceTip)), Signed(rest, lowerIsBetter)));
+            // Worn is not the same as working (a day shard at night, another mod's bonus on top), so the
+            // tip says "most likely".
+            string tip = L10n.T("stats_rest_el") + "\n\n" + string.Join("\n\n", from.Select(SourceTip));
+            row.Chips.Add(Chip(SourceIcon(from[0]), format(rest), tip, Signed(rest, lowerIsBetter)));
         }
 
         // Epic Loot effects that feed a stat by their own rules rather than a flat number, per stat
@@ -170,11 +183,12 @@ namespace KroolWorldUI.Features
         private static readonly string[] EitrPoolExtras =
             { "PercentEitr", "ConvertHealthToEitr", "DeepWell", "HeartyEitr", "EnergeticEitr", "DartingThoughts" };
         private static readonly string[] HealthRegenExtras =
-            { "ModifyHealthRegenLowHealth", "DayHealthRegen", "RestingHealthRegen", "BloodMagicLevelIncreasesHealthRegen", "BulkUp" };
+            { "ModifyHealthRegenLowHealth", "DayHealthRegen", "RestingHealthRegen", "BloodMagicLevelIncreasesHealthRegen", "BulkUp", "GiantsBlood" };
         private static readonly string[] StaminaRegenExtras =
             { "ModifyStaminaRegenLowHealth", "DayStaminaRegen", "NightStaminaRegenIncrease", "StaminaRegenBonusFromPlayerWeight" };
         private static readonly string[] EitrRegenExtras = { "ModifyEitrRegenLowHealth", "DartingThoughts", "DeepWell" };
-        private static readonly string[] CarryExtras = { "NightCarryWeight", "GainMaxCarryWeightFromRested", "CarryWeightForMovementPenalty", "TravelLight" };
+        private static readonly string[] CarryExtras =
+            { "NightCarryWeight", "GainMaxCarryWeightFromRested", "CarryWeightForMovementPenalty", "TravelLight", "GiantsBlood" };
         private static readonly string[] MovementExtras = { "RemoveSpeedPenalty", "ModifyMovementSpeedLowHealth" };
 
         private static string Flat(float v) => (v > 0 ? "+" : "") + StatsUi.Int(v);
@@ -199,17 +213,29 @@ namespace KroolWorldUI.Features
             s.Rows.Add(Regen(L10n.Game("$se_healthregen", "Health regen"), heart, p, effects, el, "ModifyHealthRegen", HealthRegenExtras,
                 (SEMan m, ref float v) => m.ModifyHealthRegen(ref v), (StatusEffect e, ref float v) => e.ModifyHealthRegen(ref v), 0f, null));
             s.Rows.Add(HealTick(heart, p, foods, el));
-            s.Rows.Add(Regen(L10n.Game("$se_staminaregen", "Stamina regen"), StatsUi.SkillIcon(Skills.SkillType.Run), p, effects, el,
-                "ModifyStaminaRegen", StaminaRegenExtras,
+            var runIcon = StatsUi.SkillIcon(Skills.SkillType.Run);
+            string staminaRegen = L10n.Game("$se_staminaregen", "Stamina regen");
+            s.Rows.Add(Regen(staminaRegen, runIcon, p, effects, el, "ModifyStaminaRegen", StaminaRegenExtras,
                 (SEMan m, ref float v) => m.ModifyStaminaRegen(ref v), (StatusEffect e, ref float v) => e.ModifyStaminaRegen(ref v), 0f, null));
+            float staminaMult = 1f;
+            p.GetSEMan().ModifyStaminaRegen(ref staminaMult);
+            s.Rows.Add(PerSecond(L10n.T("stats_stamina_sec"), runIcon, p.m_staminaRegen,
+                p.m_staminaRegen * (1f + p.m_staminaRegenTimeMultiplier), staminaMult, Game.m_staminaRegenRate, staminaRegen,
+                L10n.T("stats_stamina_sec_tip", Num(p.m_staminaRegenDelay))));
             if (eitr > 0.5f)
             {
                 // Gear adds to the eitr regen multiplier after the status effects (Player.UpdateStats).
+                var eitrIcon = StatsUi.ItemIcon("Eitr");
+                string eitrRegen = L10n.Game("$se_eitrregen", "Eitr regen");
                 var gear = p.GetInventory().GetEquippedItems().Where(i => Mathf.Abs(i.m_shared.m_eitrRegenModifier) > 0.0001f).ToList();
-                s.Rows.Add(Regen(L10n.Game("$se_eitrregen", "Eitr regen"), StatsUi.ItemIcon("Eitr"), p, effects, el, "ModifyEitrRegen",
-                    EitrRegenExtras,
+                s.Rows.Add(Regen(eitrRegen, eitrIcon, p, effects, el, "ModifyEitrRegen", EitrRegenExtras,
                     (SEMan m, ref float v) => m.ModifyEitrRegen(ref v), (StatusEffect e, ref float v) => e.ModifyEitrRegen(ref v),
                     p.GetEquipmentEitrRegenModifier(), gear));
+                float eitrMult = 1f;
+                p.GetSEMan().ModifyEitrRegen(ref eitrMult);
+                eitrMult += p.GetEquipmentEitrRegenModifier();
+                s.Rows.Add(PerSecond(L10n.T("stats_eitr_sec"), eitrIcon, p.m_eiterRegen, p.m_eiterRegen * 2f, eitrMult, 1f, eitrRegen,
+                    L10n.T("stats_eitr_sec_tip", Num(p.m_eitrRegenDelay))));
             }
             return s;
         }
@@ -264,12 +290,80 @@ namespace KroolWorldUI.Features
             AddRest(row, flat - AddEnchantChips(row, el, "AddHealthRegen", 1f, plus), plus, 0.05f);
             float mult = 1f;
             p.GetSEMan().ModifyHealthRegen(ref mult);
-            if (Mathf.Abs(mult - 1f) >= 0.005f)
-                row.Chips.Add(Chip(heart, StatsUi.Mono("×" + mult.ToString("0.##", L10n.Culture)),
-                    L10n.Game("$se_healthregen", "Health regen"), Signed(mult - 1f)));
-            row.Value = StatsUi.Dec(Mathf.Max(0f, (food + flat) * mult));
+            bool scaled = Mathf.Abs(mult - 1f) >= 0.005f;
+            if (scaled)
+                row.Chips.Add(Chip(heart, StatsUi.Mono(Times(mult)), L10n.Game("$se_healthregen", "Health regen"), Signed(mult - 1f)));
+            float perTick = Mathf.Max(0f, (food + flat) * mult);
+            row.Value = StatsUi.Dec(perTick);
+
+            // The sum worked out under the explanation: "(3 + 3 + 2) ×1.5 = 12".
+            var parts = foods.Select(f => f.m_item.m_shared.m_foodRegen).Where(v => v > 0f).OrderByDescending(v => v).ToList();
+            if (Mathf.Abs(flat) >= 0.05f)
+                parts.Add(flat);
+            string sum = Num(parts[0]);
+            for (int i = 1; i < parts.Count; i++)
+                sum += (parts[i] < 0f ? " - " : " + ") + Num(Mathf.Abs(parts[i]));
+            if (scaled)
+                sum = (parts.Count > 1 ? "(" + sum + ")" : sum) + " " + Times(mult);
+            if (parts.Count > 1 || scaled)
+                row.Tip += "\n\n" + sum + " = " + Num(perTick);
+
+            // How long until full at this rate, counted from the game's own tick timer. "Full" is where
+            // the chip goes away, less than 1 missing, so count the ticks to get there.
+            float missing = p.GetMaxHealth() - p.GetHealth();
+            if (missing >= 1f && perTick > 0.01f)
+            {
+                int ticks = Mathf.FloorToInt((missing - 1f) / perTick) + 1;
+                float secs = ticks * TickSeconds - RegenTimer(p);
+                var chip = Chip(null, L10n.T("stats_full_in", StatsUi.Time(Mathf.Max(0f, secs))), L10n.T("stats_full_tip"), StatsUi.Muted);
+                chip.Live = true;
+                row.Chips.Add(chip);
+            }
             return row;
         }
+
+        private const float TickSeconds = 10f; // Player.UpdateFood heals every 10 s
+
+        private static AccessTools.FieldRef<Player, float> _regenTimer;
+        private static bool _regenTimerTried;
+
+        /// <summary>Seconds since the last heal tick (Player.m_foodRegenTimer); 0 if the game renamed it.</summary>
+        private static float RegenTimer(Player p)
+        {
+            if (!_regenTimerTried)
+            {
+                _regenTimerTried = true;
+                try { _regenTimer = AccessTools.FieldRefAccess<Player, float>("m_foodRegenTimer"); }
+                catch { _regenTimer = null; }
+            }
+            return _regenTimer != null ? Mathf.Clamp(_regenTimer(p), 0f, TickSeconds) : 0f;
+        }
+
+        private static string Num(float v) => v.ToString("0.#", L10n.Culture);
+
+        private static string Times(float v) => "×" + v.ToString("0.##", L10n.Culture);
+
+        /// <summary>
+        /// Stamina or eitr back each second, as Player.UpdateStats gives it: the base rate when the bar
+        /// is nearly full, rising as it empties, times the regen multiplier and, for stamina, the
+        /// world setting. Shown as that range.
+        /// </summary>
+        private static StatRow PerSecond(string label, Sprite icon, float baseRate, float emptyRate, float mult, float world,
+            string regenLabel, string tip)
+        {
+            var row = new StatRow { Icon = icon, Label = label, Tip = tip };
+            row.Value = Range(baseRate * mult * world, emptyRate * mult * world);
+            row.Chips.Add(Chip(icon, Range(baseRate, emptyRate), L10n.T("stats_base")));
+            if (Mathf.Abs(mult - 1f) >= 0.005f)
+                row.Chips.Add(Chip(icon, StatsUi.Mono(Times(mult)), regenLabel, Signed(mult - 1f)));
+            if (Mathf.Abs(world - 1f) > 0.001f)
+                row.Chips.Add(Chip(null, StatsUi.Mono(Times(world)), L10n.T("stats_world_setting"), Signed(world - 1f)));
+            return row;
+        }
+
+        /// <summary>"7.5-15", or one number when both ends match.</summary>
+        private static string Range(float lo, float hi) =>
+            Mathf.Abs(hi - lo) < 0.05f ? StatsUi.Dec(lo) : StatsUi.Mono(Num(lo) + "-" + Num(hi));
 
         private delegate void ManagerMod(SEMan m, ref float v);
         private delegate void EffectMod(StatusEffect e, ref float v);

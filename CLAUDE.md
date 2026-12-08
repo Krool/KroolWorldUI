@@ -182,7 +182,13 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   compendium, `Compendium/VitalsTextSection`; CharacterSheet copies them as `*Extras`.
 - Health per tick: Player.UpdateFood heals every 10 s (unscaled dt), the foods' m_foodRegen summed,
   times SEMan.ModifyHealthRegen; no food, no tick. Epic Loot transpiles its flat `AddHealthRegen`
-  into the sum before the multiply.
+  into the sum before the multiply. Stamina per second (Player.UpdateStats): (m_staminaRegen +
+  (1 - stamina/max) x m_staminaRegen x m_staminaRegenTimeMultiplier) x SEMan.ModifyStaminaRegen x
+  Game.m_staminaRegenRate; 0 while attacking, dodging, swimming off ground, wall running or
+  encumbered, x0.8 blocking, paused m_staminaRegenDelay after UseStamina. Eitr the same shape with
+  m_eiterRegen (sic), no time multiplier or world rate, gear's eitr regen added to the multiplier.
+  SE_Stats regen multipliers: above 1 adds its extra, below 1 multiplies the running total, so a
+  penalty cuts only what came before it in the status effect list.
 - Day timing (EnvMan): cycle m_dayLengthSec (1200 s) from midnight on ZNet.GetTimeSeconds();
   daylight from 15% to 85% of it, which EnvMan rescales to the sun's 0.25-0.75 (RescaleDayFraction).
   Build materials: in place mode, right of the build HUD's `SelectedInfo` box (found under

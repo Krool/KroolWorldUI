@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.2
+
+- **Stats window: stamina and eitr per second.** New rows under each regen line show how much comes back each second, from slowest when the bar is nearly full to fastest when it is empty. Point at one for when it pauses (after you use stamina, while attacking, dodging, swimming or carrying too much) and when it slows (while blocking).
+- **Health per tick:** pointing at it shows the sum worked out, such as "(3 + 3 + 2) × 1.5 = 12". While you are hurt, a "Full in 0:40" beside it counts down to full health at that rate.
+- **Regen tooltips** now say what the game really does: bonuses add together, and a penalty such as Wet multiplies everything listed before it, not bonuses that come after it.
+
 ## 0.19.1
 
 - **Stats window: health per tick.** A new row under Health regen shows how much you heal every 10 seconds: each food's healing added up, plus Epic Loot's flat bonus, times your health regen, with a picture for each food.
