@@ -4,7 +4,8 @@
 
 - **Stats window: stamina and eitr per second.** New rows under each regen line show how much comes back each second, from slowest when the bar is nearly full to fastest when it is empty. Point at one for when it pauses (after you use stamina, while attacking, dodging, swimming or carrying too much) and when it slows (while blocking).
 - **Health per tick:** pointing at it shows the sum worked out, such as "(3 + 3 + 2) × 1.5 = 12". While you are hurt, a "Full in 0:40" beside it counts down to full health at that rate.
-- **Regen tooltips** now say what the game really does: bonuses add together, and a penalty such as Wet multiplies everything listed before it, not bonuses that come after it.
+- **Regen tooltips** now say what the game really does: bonuses add together, and a penalty such as Wet multiplies the base and everything listed before it, not bonuses that come after it.
+- **Epic Loot:** Giant's Blood now shows with its own picture in Health regen and Max carry weight instead of "Other mods". A socketed stone the game has no picture for can no longer leave the Stats page blank, and one unreadable socket no longer hides the others on that item.
 
 ## 0.19.1
 

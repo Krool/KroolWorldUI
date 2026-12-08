@@ -8,7 +8,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "Krool"
 name = "Krool_World_UI"
-versionNumber = "0.19.1"
+versionNumber = "0.19.2"
 description = "HUD/UI: character stats, resistances, death recap, boss damage/DPS meter, compass, skill XP bars, carry weight, food and mead timers, build materials/support, crafting tabs, day/night clock, countdowns, low ammo, bench pins, auto repair. Client-side."
 websiteUrl = "https://github.com/Krool/KroolWorldUI"
 containsNsfwContent = false
