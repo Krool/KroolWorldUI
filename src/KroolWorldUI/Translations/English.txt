@@ -90,12 +90,15 @@ stats_effects = Effects
 # Hover names for the small pictures beside each stat.
 stats_base = Base
 stats_set_bonus = Set bonus
+stats_socketed_in = Socketed in $1
 stats_other_mods = Other mods
 stats_gear = Gear
 stats_world_setting = World setting
 stats_multiplies = Multiplies the total
 stats_no_effect = No effect: a stronger one counts.
 stats_regen_tip = Bonuses add together; penalties multiply the total.
+stats_heal_tick = Health per tick
+stats_heal_tick_tip = Every 10 seconds, while you have food, you heal this much: your foods' healing added together, times your health regen.
 # A row of hit sizes and what is left of each after armor. $1 is the hit, $2 what you take.
 stats_col_total = Total
 stats_col_sources = Sources

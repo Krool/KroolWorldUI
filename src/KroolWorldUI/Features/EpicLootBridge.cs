@@ -18,6 +18,9 @@ namespace KroolWorldUI.Features
         private static MethodInfo _total, _magicEquipment, _setEffects, _getMagicItem, _effectText, _defGet, _resist;
         private static FieldInfo _effects, _effectValue;
         private static MemberInfo _effectType;
+        // Shardstone and runestone sockets (Epic Loot 0.15 and later; absent before).
+        private static FieldInfo _sockets, _socketSource;
+        private static MethodInfo _socketEffect, _socketActive;
 
         internal static bool Present
         {
@@ -64,6 +67,16 @@ namespace KroolWorldUI.Features
                 _effectText = defType != null ? AccessTools.Method(magicItem, "GetEffectText", new[] { defType, typeof(float) }) : null;
                 _defGet = AccessTools.Method(T("EpicLoot.MagicItemEffectDefinitions"), "Get");
                 _resist = AccessTools.Method(T("EpicLoot.MagicItemEffects.ModifyResistance"), "GetResistanceFraction");
+                // Plain reflection, not AccessTools: an Epic Loot without sockets would log a Harmony warning.
+                const BindingFlags pub = BindingFlags.Public | BindingFlags.Instance;
+                var socketed = T("EpicLoot.SocketedEffect");
+                if (magicItem != null && socketed != null)
+                {
+                    _sockets = magicItem.GetField("Sockets", pub);
+                    _socketEffect = magicItem.GetMethod("GetSocketEffect", pub, null, new[] { typeof(int) }, null);
+                    _socketActive = socketed.GetMethod("IsActive", pub, null, Type.EmptyTypes, null);
+                    _socketSource = socketed.GetField("SourcePrefab", pub);
+                }
                 if (_total == null || _total.GetParameters().Length < 3)
                     _total = null;
                 Plugin.Log.LogInfo(_total != null ? "Epic Loot found: its enchantments show in the stats window." : "Epic Loot found, but not a version the stats window can read.");
@@ -143,9 +156,13 @@ namespace KroolWorldUI.Features
             public string Type;
             public float Value;
             public ItemDrop.ItemData Item; // null for a set bonus
+            public string Socket;          // the shardstone or runestone socketed in Item; null for an enchantment
         }
 
-        /// <summary>Every enchantment on what the player has equipped, item by item, then set bonuses.</summary>
+        /// <summary>
+        /// Every enchantment on what the player has equipped, item by item with what is socketed
+        /// in it, then set bonuses.
+        /// </summary>
         internal static List<Effect> Effects(Player player)
         {
             var list = new List<Effect>();
@@ -165,6 +182,7 @@ namespace KroolWorldUI.Features
                             continue;
                         foreach (var e in effects)
                             list.Add(new Effect { Type = TypeOf(e), Value = ValueOf(e), Item = item });
+                        AddSockets(list, magic, item);
                     }
                 }
                 if (_setEffects != null && _setEffects.Invoke(null, new object[] { player, null }) is IEnumerable sets)
@@ -179,6 +197,51 @@ namespace KroolWorldUI.Features
             }
             list.RemoveAll(e => string.IsNullOrEmpty(e.Type));
             return list;
+        }
+
+        /// <summary>
+        /// What is socketed in one item, as Epic Loot counts it (MagicItem.GetSocketedEffects): only
+        /// active sockets, each at its value after stacking.
+        /// </summary>
+        private static void AddSockets(List<Effect> list, object magic, ItemDrop.ItemData item)
+        {
+            if (_sockets == null || _socketEffect == null)
+                return;
+            try
+            {
+                if (!(_sockets.GetValue(magic) is IList sockets))
+                    return;
+                for (int i = 0; i < sockets.Count; i++)
+                {
+                    var socket = sockets[i];
+                    if (socket == null || (_socketActive != null && !(_socketActive.Invoke(socket, null) is bool on && on)))
+                        continue;
+                    var e = _socketEffect.Invoke(magic, new object[] { i });
+                    if (e == null)
+                        continue;
+                    // An empty name still marks the effect as socketed: "" is a stone the game cannot show.
+                    string source = _socketSource?.GetValue(socket) as string ?? "";
+                    list.Add(new Effect { Type = TypeOf(e), Value = ValueOf(e), Item = item, Socket = source });
+                }
+            }
+            catch (Exception e)
+            {
+                if (!_socketWarned)
+                    Plugin.Log.LogWarning($"Epic Loot sockets: {e.Message}");
+                _socketWarned = true;
+            }
+        }
+
+        private static bool _socketWarned;
+
+        /// <summary>The socketed stone's own item, for its picture and name; null when the game does not know it.</summary>
+        internal static ItemDrop.ItemData SocketItem(string prefab)
+        {
+            if (string.IsNullOrEmpty(prefab) || ObjectDB.instance == null)
+                return null;
+            var go = ObjectDB.instance.GetItemPrefab(prefab);
+            var drop = go != null ? go.GetComponent<ItemDrop>() : null;
+            return drop != null ? drop.m_itemData : null;
         }
 
         private static string TypeOf(object effect) =>

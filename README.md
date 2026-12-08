@@ -219,10 +219,13 @@ Stats shows each number the game uses, worked out the way the game works it out,
 
 - Max health, stamina and eitr: the base, each food, enchantments.
 - Health, stamina and eitr regen: each potion, mead, Rested, Wet or Cold. Bonuses add together; penalties such as Wet multiply the total.
+- Health per tick: what you heal every 10 seconds while you have food, which is each food's healing added up, times your health regen.
 - Movement and run speed, carry weight, and each stamina cost something changes (run, jump, attack, block, dodge, swim, sneak).
 - Armor per piece, and what hits of 25, 50, 100 and 200 leave after it.
 - Resistance to each damage type. Only the strongest resistance to a type counts, so a second fire resistance does nothing; the ones that don't count are crossed out. Epic Loot resistances add up and apply on top, up to Epic Loot's cap.
 - Your active effects with their time left and what they do, and with Epic Loot, every enchantment you have on, totaled.
+
+With Epic Loot, each socketed shardstone or runestone shows on its own, with its own picture, and says which item it sits in. Effects that only work some of the time, such as by day or while resting, show what they add right now.
 
 Totals come from the game itself, so bonuses from other mods are included. Anything no item or effect explains shows as "Other mods".
 

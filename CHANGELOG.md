@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.19.1
+
+- **Stats window: health per tick.** A new row under Health regen shows how much you heal every 10 seconds: each food's healing added up, plus Epic Loot's flat bonus, times your health regen, with a picture for each food.
+- **Stats window: Epic Loot shardstones.** Shardstones and runestones socketed in your gear now show as their own pictures beside the stats they change, and in the Epic Loot list, with which item they sit in. Before, they were left out of the Epic Loot list and lumped into "Other mods". Effects that only work some of the time, such as by day or while resting, show with the shardstone's picture instead of "Other mods".
+
 ## 0.19.0
 
 - **Buff reminders (new, on by default):** when your Forsaken power or a mead has 30 seconds left, a row in the food reminder's box shows its icon and name and counts down until it ends. The game won't let you drink a mead again while its effect lasts, so 0:00 is when you can drink the next one. Also covers a Forsaken power a friend used near you. A falling chime marks it apart from the food chime. Settings under Buff Reminder in the F7 window: which buffs, how many seconds before, and the sound.

@@ -175,6 +175,14 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   capped per type (`MaxResistance`), taken off in an RPC_Damage prefix before the game's modifier and
   armor. Effect values are whole percents (15 = 15%). Its area hits (explosive shot `EL_ExplosiveArrow`,
   `ChainLightning`, Firebrand `skeleton_firenova_aoe`) are Aoe objects owned by the shooter.
+  Shardstones and runestones (0.15+) are not in `MagicItem.Effects`: they sit in `MagicItem.Sockets`
+  (SocketedEffect), counted only when `IsActive()`, at `GetSocketEffect(i)`'s value; `SourcePrefab`
+  names the stone (`<Color>_<Rarity>_ShardStone`, `EtchedRunestone<Rarity>`). Its totals include
+  them. Conditional effects (by day, resting, low health, weight) are per-stat lists in its
+  compendium, `Compendium/VitalsTextSection`; CharacterSheet copies them as `*Extras`.
+- Health per tick: Player.UpdateFood heals every 10 s (unscaled dt), the foods' m_foodRegen summed,
+  times SEMan.ModifyHealthRegen; no food, no tick. Epic Loot transpiles its flat `AddHealthRegen`
+  into the sum before the multiply.
 - Day timing (EnvMan): cycle m_dayLengthSec (1200 s) from midnight on ZNet.GetTimeSeconds();
   daylight from 15% to 85% of it, which EnvMan rescales to the sun's 0.25-0.75 (RescaleDayFraction).
   Build materials: in place mode, right of the build HUD's `SelectedInfo` box (found under

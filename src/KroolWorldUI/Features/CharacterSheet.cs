@@ -103,7 +103,10 @@ namespace KroolWorldUI.Features
             return (v > 0f) != lowerIsBetter ? StatsUi.Good : StatsUi.Bad;
         }
 
-        /// <summary>Epic Loot's share of one enchantment, item by item (set bonuses without a picture).</summary>
+        /// <summary>
+        /// Epic Loot's share of one enchantment, item by item, each socketed shardstone on its own
+        /// (set bonuses without a picture).
+        /// </summary>
         private static float AddEnchantChips(StatRow row, List<EpicLootBridge.Effect> el, string type, float scale,
             Func<float, string> format, bool lowerIsBetter = false)
         {
@@ -114,19 +117,65 @@ namespace KroolWorldUI.Features
                 if (Mathf.Abs(v) < 0.0001f)
                     continue;
                 sum += v;
-                string name = e.Item != null ? ItemName(e.Item) : L10n.T("stats_set_bonus");
-                row.Chips.Add(Chip(e.Item?.GetIcon(), format(v), $"{name}\n{EpicLootBridge.Text(type, e.Value)}", Signed(v, lowerIsBetter)));
+                row.Chips.Add(Chip(SourceIcon(e), format(v), SourceTip(e), Signed(v, lowerIsBetter)));
             }
             return sum;
         }
 
-        /// <summary>What no known source explains: another mod. Shown only when it is not a rounding crumb.</summary>
-        private static void AddRest(StatRow row, float rest, Func<float, string> format, float threshold, bool lowerIsBetter = false)
+        /// <summary>An enchantment's picture: the socketed stone's, else its item's; none for a set bonus.</summary>
+        private static Sprite SourceIcon(EpicLootBridge.Effect e)
+        {
+            var stone = e.Socket != null ? EpicLootBridge.SocketItem(e.Socket) : null;
+            return stone != null ? stone.GetIcon() : e.Item?.GetIcon();
+        }
+
+        /// <summary>Where an enchantment comes from, then Epic Loot's own line for it.</summary>
+        private static string SourceTip(EpicLootBridge.Effect e)
+        {
+            string text = EpicLootBridge.Text(e.Type, e.Value);
+            if (e.Item == null)
+                return L10n.T("stats_set_bonus") + "\n" + text;
+            if (e.Socket == null)
+                return ItemName(e.Item) + "\n" + text;
+            string inItem = L10n.T("stats_socketed_in", ItemName(e.Item));
+            var stone = EpicLootBridge.SocketItem(e.Socket);
+            return stone != null ? $"{ItemName(stone)}\n{text}\n{inItem}" : $"{inItem}\n{text}";
+        }
+
+        /// <summary>
+        /// What no known source explains, shown only when it is not a rounding crumb. When the player
+        /// wears Epic Loot effects that feed this stat only some of the time (by day, while resting, at
+        /// low health, from weight...), the rest is theirs: it shows with their picture and their own
+        /// lines. Otherwise it is another mod.
+        /// </summary>
+        private static void AddRest(StatRow row, float rest, Func<float, string> format, float threshold, bool lowerIsBetter = false,
+            List<EpicLootBridge.Effect> el = null, string[] extras = null)
         {
             if (Mathf.Abs(rest) < threshold)
                 return;
-            row.Chips.Add(Chip(null, format(rest), L10n.T("stats_other_mods"), Signed(rest, lowerIsBetter)));
+            var from = el != null && extras != null ? el.Where(e => Array.IndexOf(extras, e.Type) >= 0).ToList() : null;
+            if (from == null || from.Count == 0)
+            {
+                row.Chips.Add(Chip(null, format(rest), L10n.T("stats_other_mods"), Signed(rest, lowerIsBetter)));
+                return;
+            }
+            row.Chips.Add(Chip(SourceIcon(from[0]), format(rest), string.Join("\n\n", from.Select(SourceTip)), Signed(rest, lowerIsBetter)));
         }
+
+        // Epic Loot effects that feed a stat by their own rules rather than a flat number, per stat
+        // (as Epic Loot's own compendium groups them, VitalsTextSection). Most come on shardstones.
+        private static readonly string[] HealthPoolExtras = { "PercentHealth", "BulkUp", "BloodDrinker", "ConvertHealthToEitr" };
+        private static readonly string[] StaminaPoolExtras =
+            { "PercentStamina", "GainMaxStaminaBasedOnPlayerMaxHealth", "StaminaIncreaseForMovementPenalty", "EveryXPointsOfEitrIncreasesStamina" };
+        private static readonly string[] EitrPoolExtras =
+            { "PercentEitr", "ConvertHealthToEitr", "DeepWell", "HeartyEitr", "EnergeticEitr", "DartingThoughts" };
+        private static readonly string[] HealthRegenExtras =
+            { "ModifyHealthRegenLowHealth", "DayHealthRegen", "RestingHealthRegen", "BloodMagicLevelIncreasesHealthRegen", "BulkUp" };
+        private static readonly string[] StaminaRegenExtras =
+            { "ModifyStaminaRegenLowHealth", "DayStaminaRegen", "NightStaminaRegenIncrease", "StaminaRegenBonusFromPlayerWeight" };
+        private static readonly string[] EitrRegenExtras = { "ModifyEitrRegenLowHealth", "DartingThoughts", "DeepWell" };
+        private static readonly string[] CarryExtras = { "NightCarryWeight", "GainMaxCarryWeightFromRested", "CarryWeightForMovementPenalty", "TravelLight" };
+        private static readonly string[] MovementExtras = { "RemoveSpeedPenalty", "ModifyMovementSpeedLowHealth" };
 
         private static string Flat(float v) => (v > 0 ? "+" : "") + StatsUi.Int(v);
 
@@ -139,24 +188,26 @@ namespace KroolWorldUI.Features
             var foods = p.GetFoods();
 
             s.Rows.Add(Pool(L10n.Game("$se_health", "Health"), heart, p.GetMaxHealth(), p.m_baseHP,
-                foods.Select(f => (f, f.m_health)), el, "IncreaseHealth"));
+                foods.Select(f => (f, f.m_health)), el, "IncreaseHealth", HealthPoolExtras));
             s.Rows.Add(Pool(L10n.Game("$se_stamina", "Stamina"), StatsUi.SkillIcon(Skills.SkillType.Run), p.GetMaxStamina(),
-                p.m_baseStamina, foods.Select(f => (f, f.m_stamina)), el, "IncreaseStamina"));
+                p.m_baseStamina, foods.Select(f => (f, f.m_stamina)), el, "IncreaseStamina", StaminaPoolExtras));
             float eitr = p.GetMaxEitr();
             if (eitr > 0.5f)
                 s.Rows.Add(Pool(L10n.Game("$se_eitr", "Eitr"), StatsUi.ItemIcon("Eitr"), eitr, 0f,
-                    foods.Select(f => (f, f.m_eitr)), el, "IncreaseEitr"));
+                    foods.Select(f => (f, f.m_eitr)), el, "IncreaseEitr", EitrPoolExtras));
 
-            s.Rows.Add(Regen(L10n.Game("$se_healthregen", "Health regen"), heart, p, effects, el, "ModifyHealthRegen",
+            s.Rows.Add(Regen(L10n.Game("$se_healthregen", "Health regen"), heart, p, effects, el, "ModifyHealthRegen", HealthRegenExtras,
                 (SEMan m, ref float v) => m.ModifyHealthRegen(ref v), (StatusEffect e, ref float v) => e.ModifyHealthRegen(ref v), 0f, null));
+            s.Rows.Add(HealTick(heart, p, foods, el));
             s.Rows.Add(Regen(L10n.Game("$se_staminaregen", "Stamina regen"), StatsUi.SkillIcon(Skills.SkillType.Run), p, effects, el,
-                "ModifyStaminaRegen",
+                "ModifyStaminaRegen", StaminaRegenExtras,
                 (SEMan m, ref float v) => m.ModifyStaminaRegen(ref v), (StatusEffect e, ref float v) => e.ModifyStaminaRegen(ref v), 0f, null));
             if (eitr > 0.5f)
             {
                 // Gear adds to the eitr regen multiplier after the status effects (Player.UpdateStats).
                 var gear = p.GetInventory().GetEquippedItems().Where(i => Mathf.Abs(i.m_shared.m_eitrRegenModifier) > 0.0001f).ToList();
                 s.Rows.Add(Regen(L10n.Game("$se_eitrregen", "Eitr regen"), StatsUi.ItemIcon("Eitr"), p, effects, el, "ModifyEitrRegen",
+                    EitrRegenExtras,
                     (SEMan m, ref float v) => m.ModifyEitrRegen(ref v), (StatusEffect e, ref float v) => e.ModifyEitrRegen(ref v),
                     p.GetEquipmentEitrRegenModifier(), gear));
             }
@@ -165,7 +216,7 @@ namespace KroolWorldUI.Features
 
         /// <summary>Max health, stamina or eitr: base, each food, enchantments, then anything else.</summary>
         private static StatRow Pool(string label, Sprite icon, float max, float baseValue,
-            IEnumerable<(Player.Food food, float value)> foods, List<EpicLootBridge.Effect> el, string enchant)
+            IEnumerable<(Player.Food food, float value)> foods, List<EpicLootBridge.Effect> el, string enchant, string[] extras)
         {
             var row = new StatRow { Icon = icon, Label = label, Value = StatsUi.Int(max), LiveValue = true };
             if (baseValue > 0f)
@@ -181,7 +232,42 @@ namespace KroolWorldUI.Features
                 row.Chips.Add(chip);
             }
             known += AddEnchantChips(row, el, enchant, 1f, Flat);
-            AddRest(row, max - known, Flat, 1f);
+            AddRest(row, max - known, Flat, 1f, false, el, extras);
+            return row;
+        }
+
+        /// <summary>
+        /// The health each tick heals, as Player.UpdateFood does it: every 10 seconds, the foods'
+        /// healing added up (Epic Loot adds its flat bonus to that sum), times the health regen
+        /// multiplier. With no food there is no tick at all.
+        /// </summary>
+        private static StatRow HealTick(Sprite heart, Player p, List<Player.Food> foods, List<EpicLootBridge.Effect> el)
+        {
+            var row = new StatRow { Icon = heart, Label = L10n.T("stats_heal_tick"), Tip = L10n.T("stats_heal_tick_tip") };
+            float food = 0f;
+            foreach (var f in foods.OrderByDescending(f => f.m_item.m_shared.m_foodRegen))
+            {
+                float v = f.m_item.m_shared.m_foodRegen;
+                if (v <= 0f)
+                    continue;
+                food += v;
+                row.Chips.Add(Chip(f.m_item.GetIcon(), "+" + StatsUi.Dec(v), ItemName(f.m_item)));
+            }
+            if (food <= 0f)
+            {
+                row.Value = StatsUi.Int(0f);
+                row.ValueColor = StatsUi.Muted;
+                return row;
+            }
+            Func<float, string> plus = v => (v > 0f ? "+" : "") + StatsUi.Dec(v);
+            float flat = EpicLootBridge.Total(p, "AddHealthRegen");
+            AddRest(row, flat - AddEnchantChips(row, el, "AddHealthRegen", 1f, plus), plus, 0.05f);
+            float mult = 1f;
+            p.GetSEMan().ModifyHealthRegen(ref mult);
+            if (Mathf.Abs(mult - 1f) >= 0.005f)
+                row.Chips.Add(Chip(heart, StatsUi.Mono("×" + mult.ToString("0.##", L10n.Culture)),
+                    L10n.Game("$se_healthregen", "Health regen"), Signed(mult - 1f)));
+            row.Value = StatsUi.Dec(Mathf.Max(0f, (food + flat) * mult));
             return row;
         }
 
@@ -193,7 +279,7 @@ namespace KroolWorldUI.Features
         /// each below 1x multiplies everything before it; Epic Loot adds after; some gear adds last.
         /// </summary>
         private static StatRow Regen(string label, Sprite icon, Player p, List<StatusEffect> effects,
-            List<EpicLootBridge.Effect> el, string enchant, ManagerMod all, EffectMod one, float gearAdd,
+            List<EpicLootBridge.Effect> el, string enchant, string[] extras, ManagerMod all, EffectMod one, float gearAdd,
             List<ItemDrop.ItemData> gear)
         {
             float total = 1f;
@@ -225,7 +311,7 @@ namespace KroolWorldUI.Features
                         Signed(item.m_shared.m_eitrRegenModifier)));
                 }
             }
-            AddRest(row, total - known, v => StatsUi.Pct(v), 0.01f);
+            AddRest(row, total - known, v => StatsUi.Pct(v), 0.01f, false, el, extras);
             return row;
         }
 
@@ -270,19 +356,22 @@ namespace KroolWorldUI.Features
             foreach (var item in gear)
             {
                 float v = item.m_shared.m_movementModifier;
-                float ench = el.Where(e => e.Item == item && e.Type == "ModifyMovementSpeed").Sum(e => e.Value) * 0.01f;
+                float ench = el.Where(e => e.Item == item && e.Socket == null && e.Type == "ModifyMovementSpeed").Sum(e => e.Value) * 0.01f;
                 if (Mathf.Abs(v + ench) < 0.0001f)
                     continue;
                 known += v + ench;
                 jog.Chips.Add(Chip(item.GetIcon(), StatsUi.Pct(v + ench), ItemName(item), Signed(v + ench)));
             }
-            float sets = el.Where(e => e.Item == null && e.Type == "ModifyMovementSpeed").Sum(e => e.Value) * 0.01f;
-            if (Mathf.Abs(sets) > 0.0001f)
+            // Socketed shardstones and set bonuses, each on its own.
+            foreach (var e in el.Where(e => (e.Item == null || e.Socket != null) && e.Type == "ModifyMovementSpeed"))
             {
-                known += sets;
-                jog.Chips.Add(Chip(null, StatsUi.Pct(sets), L10n.T("stats_set_bonus"), Signed(sets)));
+                float v = e.Value * 0.01f;
+                if (Mathf.Abs(v) < 0.0001f)
+                    continue;
+                known += v;
+                jog.Chips.Add(Chip(SourceIcon(e), StatsUi.Pct(v), SourceTip(e), Signed(v)));
             }
-            AddRest(jog, eq - known, v => StatsUi.Pct(v), 0.005f);
+            AddRest(jog, eq - known, v => StatsUi.Pct(v), 0.005f, false, el, MovementExtras);
             jog.Chips.AddRange(seChips);
             s.Rows.Add(jog);
 
@@ -321,7 +410,7 @@ namespace KroolWorldUI.Features
                 carry.Chips.Add(Chip(null, StatsUi.Mono("×" + rate.ToString("0.##", L10n.Culture)), L10n.T("stats_world_setting")));
                 carryKnown *= rate;
             }
-            AddRest(carry, max - carryKnown, Flat, 1f);
+            AddRest(carry, max - carryKnown, Flat, 1f, false, el, CarryExtras);
             s.Rows.Add(carry);
 
             // Stamina costs, only those something changes. Lower is better.
@@ -691,12 +780,9 @@ namespace KroolWorldUI.Features
                 float sum = group.Sum(e => e.Value);
                 var row = new StatRow { Label = EpicLootBridge.Text(group.Key, sum) };
                 var first = group.FirstOrDefault(e => e.Item != null);
-                row.Icon = first.Item?.GetIcon();
+                row.Icon = first.Item != null ? SourceIcon(first) : null;
                 foreach (var e in group)
-                {
-                    string name = e.Item != null ? ItemName(e.Item) : L10n.T("stats_set_bonus");
-                    row.Chips.Add(Chip(e.Item?.GetIcon(), StatsUi.Dec(e.Value), $"{name}\n{EpicLootBridge.Text(e.Type, e.Value)}"));
-                }
+                    row.Chips.Add(Chip(SourceIcon(e), StatsUi.Dec(e.Value), SourceTip(e)));
                 s.Rows.Add(row);
             }
             s.Rows.Sort((a, b) => string.Compare(Plain(a.Label), Plain(b.Label), StringComparison.CurrentCultureIgnoreCase));
