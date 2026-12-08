@@ -46,6 +46,7 @@ All elements at once, using the F7 window's **Preview on HUD** setup view. In pl
 | Build materials | With the hammer out: what the selected piece costs, what you have, how many you can build |
 | Build support | With the hammer out: a warning when a piece you place would break, and what would fall if you removed one |
 | Crafting tabs | Weapons, armor, tools, ammo, food and materials tabs on every crafting station, and a sort order |
+| New recipes | A dot on recipes and build pieces you've unlocked but not looked at yet |
 | Food decay | Shows how much max health, stamina and eitr your food has lost as it wears off |
 | Food reminders | Running out, no food, and optionally "can eat again" (off by default) |
 | Buff reminders | A countdown when your Forsaken power or a mead has 30 seconds left |
@@ -119,6 +120,16 @@ A row of tabs above the recipe list at every crafting station, and in hand craft
 - A button under the list sorts by the game's order, name, type or station level (newest unlocks first). Right-click steps back. What you can craft now stays on top (a setting).
 - Controller: the D-pad left and right switch tabs. The sort order is also in the settings window.
 - Works on the Upgrade tab too.
+
+## New recipes
+
+Later in the game the crafting lists and the build menu get long, and it's hard to spot what you just unlocked. A gold dot marks each recipe and build piece you haven't looked at yet.
+
+- **Crafting:** a dot on the new recipe's icon and a soft gold glow along its row, at every station and in hand crafting. With Crafting tabs on, the tab that holds it gets a dot too, and pointing at the tab says how many are new.
+- **Build menu:** a dot on each new piece, and on the category on the left and the tab at the top that hold it.
+- Rest the pointer on it for a moment, click it, craft it, or move onto it with a controller, and its dot goes. Scrolling past or sweeping across doesn't count, and neither does the game selecting the first row by itself.
+- The first time you play a character with this, everything it already knows counts as seen. Only what you unlock from then on gets a dot.
+- What each character has seen is kept in a small file in `BepInEx/config/KroolWorldUI`. Nothing in your save changes.
 
 ## Food decay
 
@@ -440,6 +451,12 @@ Generated from the mod's code, so it matches the F7 window.
 | Sort | Default | Default, Name, Type, Station Level | Default: the game's order. Name: A to Z. Type: grouped like the tabs. Station Level: newest unlocks first. |
 | Craftable First | On |  | List what you can craft right now at the top. Used when Sort is not Default. |
 | Sort Button | On |  | A button under the list that changes the sort order. Right-click goes back. |
+
+**New Recipes**
+
+| Setting | Default | Range or choices | What it does |
+|---|---|---|---|
+| Enabled | On |  | A dot on recipes and build pieces you have unlocked but not looked at yet, and on the tabs that hold them. Point at one or select it and the dot goes. |
 
 **Day Night Bar**
 

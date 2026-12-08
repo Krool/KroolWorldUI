@@ -42,6 +42,7 @@ craft_sort_name = Nume
 craft_sort_type = Tip
 craft_sort_level = Nivel stație
 craft_pad_hint = $1 (D-pad stânga/dreapta)
+craft_new_count = Noi: $1
 
 food_running_low = Pe terminate
 food_can_eat_again = Poți mânca iar

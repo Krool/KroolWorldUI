@@ -42,6 +42,7 @@ craft_sort_name = Название
 craft_sort_type = Тип
 craft_sort_level = Уровень станка
 craft_pad_hint = $1 (крестовина влево/вправо)
+craft_new_count = Новых: $1
 
 food_running_low = Заканчивается
 food_can_eat_again = Можно есть снова

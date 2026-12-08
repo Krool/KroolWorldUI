@@ -55,6 +55,7 @@ namespace KroolWorldUI
             BuildMaterials.BindConfig(config);
             BuildSupport.BindConfig(config);
             CraftingTabs.BindConfig(config);
+            NewRecipes.BindConfig(config);
             DayNightBar.BindConfig(config);
             Compass.BindConfig(config);
             BuffIcons.BindConfig(config);

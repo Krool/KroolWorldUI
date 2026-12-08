@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Važi kad „Redosled“ nije „Podrazumevano“.
 s_Crafting_SortButton = Dugme za redosled
 s_Crafting_SortButton_d = Dugme ispod liste koje menja redosled. Desni klik vraća nazad.
 
+# New Recipes
+sec_NewRecipes = Novi recepti
+s_NewRecipes_Enabled = Uključeno
+s_NewRecipes_Enabled_d = Tačka na receptima i građevinskim delovima koje si otključao, a još ih nisi pogledao, i na karticama koje ih sadrže. Pokaži na jedan ili ga izaberi i tačka nestaje.
+
 # Day Night Bar
 sec_DayNightBar = Traka dana i noći
 s_DayNightBar_Enabled = Uključeno

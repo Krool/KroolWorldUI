@@ -36,6 +36,7 @@ craft_sort_name = Pavadinimas
 craft_sort_type = Tipas
 craft_sort_level = Stoties lygis
 craft_pad_hint = $1 (D-pad kairėn/dešinėn)
+craft_new_count = Naujų: $1
 food_running_low = Baigiasi
 food_can_eat_again = Galima vėl valgyti
 food_can_eat = galima valgyti

@@ -36,6 +36,7 @@ craft_sort_name = İsim
 craft_sort_type = Tür
 craft_sort_level = İstasyon seviyesi
 craft_pad_hint = $1 (Yön tuşu sol/sağ)
+craft_new_count = Yeni: $1
 food_running_low = Bitmek üzere
 food_can_eat_again = Tekrar yenebilir
 food_can_eat = yenebilir

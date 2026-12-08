@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Важи, когато „Сортиране“ н
 s_Crafting_SortButton = Бутон за сортиране
 s_Crafting_SortButton_d = Бутон под списъка, който сменя реда на сортиране. Десен клик връща назад.
 
+# New Recipes
+sec_NewRecipes = Нови рецепти
+s_NewRecipes_Enabled = Включено
+s_NewRecipes_Enabled_d = Точка върху рецептите и строителните елементи, които си отключил, но още не си разгледал, и върху разделите, в които са. Посочи някой или го избери и точката изчезва.
+
 # Day Night Bar
 sec_DayNightBar = Лента ден и нощ
 s_DayNightBar_Enabled = Включено

@@ -36,6 +36,7 @@ craft_sort_name = სახელი
 craft_sort_type = ტიპი
 craft_sort_level = დანადგარის დონე
 craft_pad_hint = $1 (D-pad მარცხნივ/მარჯვნივ)
+craft_new_count = ახალი: $1
 food_running_low = მთავრდება
 food_can_eat_again = ისევ შეგიძლია ჭამა
 food_can_eat = შეგიძლია ჭამა

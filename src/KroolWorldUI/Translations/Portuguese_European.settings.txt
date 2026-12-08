@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Usado quando Ordem não é Predefinição.
 s_Crafting_SortButton = Botão de ordem
 s_Crafting_SortButton_d = Um botão por baixo da lista que muda a ordem. O clique direito volta atrás.
 
+# New Recipes
+sec_NewRecipes = Receitas novas
+s_NewRecipes_Enabled = Ativado
+s_NewRecipes_Enabled_d = Um ponto nas receitas e peças de construção que desbloqueaste mas ainda não viste, e nos separadores que as contêm. Aponta para uma ou seleciona-a e o ponto desaparece.
+
 # Day Night Bar
 sec_DayNightBar = Barra dia/noite
 s_DayNightBar_Enabled = Ativado

@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = तब लागू जब क्रम डिफ�
 s_Crafting_SortButton = क्रम बटन
 s_Crafting_SortButton_d = सूची के नीचे एक बटन जो क्रम बदलता है। राइट-क्लिक से पिछला क्रम आता है।
 
+# New Recipes
+sec_NewRecipes = नई रेसिपी
+s_NewRecipes_Enabled = चालू
+s_NewRecipes_Enabled_d = उन रेसिपी और निर्माण हिस्सों पर एक बिंदु, जो आपने अनलॉक किए हैं पर अभी देखे नहीं, और उन टैब पर जिनमें वे हैं। उस पर पॉइंटर ले जाएँ या उसे चुनें, बिंदु हट जाएगा।
+
 # Day Night Bar
 sec_DayNightBar = दिन-रात बार
 s_DayNightBar_Enabled = चालू

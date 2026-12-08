@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Folosit când Sortare nu este Implicit.
 s_Crafting_SortButton = Buton de sortare
 s_Crafting_SortButton_d = Un buton sub listă care schimbă ordinea de sortare. Clic dreapta revine.
 
+# New Recipes
+sec_NewRecipes = Rețete noi
+s_NewRecipes_Enabled = Activat
+s_NewRecipes_Enabled_d = Un punct pe rețetele și piesele de construcție deblocate pe care nu le-ai văzut încă, și pe filele care le conțin. Indică una sau selecteaz-o și punctul dispare.
+
 # Day Night Bar
 sec_DayNightBar = Bară zi/noapte
 s_DayNightBar_Enabled = Activat

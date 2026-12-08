@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.20.0
+
+- **New recipes (new, on by default):** a gold dot marks each recipe and build piece you have unlocked but not looked at yet. In crafting, the new recipe's row glows and the crafting tab holding it gets a dot, with how many are new when you point at the tab. In the build menu, the category on the left and the tab at the top that hold a new piece get a dot too. Rest the pointer on it for a moment, click it, craft it, or move onto it with a controller, and the dot goes; scrolling past it doesn't count.
+- The first time you play a character with this version, everything it already knows counts as seen, so only what you unlock from then on gets a dot. What each character has seen is one small file in `BepInEx/config/KroolWorldUI`; delete it to start over. Turn it off under New Recipes in the F7 window.
+- To fit, the mod page's one-line description is a little shorter.
+
 ## 0.19.2
 
 - **Stats window: stamina and eitr per second.** New rows under each regen line show how much comes back each second, from slowest when the bar is nearly full to fastest when it is empty. Point at one for when it pauses (after you use stamina, while attacking, dodging, swimming or carrying too much) and when it slows (while blocking).

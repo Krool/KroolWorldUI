@@ -36,6 +36,7 @@ craft_sort_name = नाम
 craft_sort_type = प्रकार
 craft_sort_level = स्टेशन लेवल
 craft_pad_hint = $1 (D-pad बाएँ/दाएँ)
+craft_new_count = नए: $1
 food_running_low = ख़त्म हो रहा
 food_can_eat_again = फिर खा सकते हैं
 food_can_eat = खा सकते हैं

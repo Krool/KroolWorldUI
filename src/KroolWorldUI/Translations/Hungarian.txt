@@ -36,6 +36,7 @@ craft_sort_name = Név
 craft_sort_type = Típus
 craft_sort_level = Állomásszint
 craft_pad_hint = $1 (D-pad bal/jobb)
+craft_new_count = Új: $1
 food_running_low = Fogyóban
 food_can_eat_again = Újra ehetsz
 food_can_eat = ehetsz

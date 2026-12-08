@@ -19,6 +19,11 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   saved history 2026-11-18), reloaded on every world entry. Each recap is length-prefixed: add new fields at the
   END of a recap and old versions still read it; bump `RecapStore.Format` only for a change old versions cannot
   skip (a version that meets another format leaves the file alone and keeps recaps for the session only).
+  NewRecipes (0.20.0; owner asked for marks on unseen recipes 2026-12-08) writes `seen_<name>_<playerID>.txt`
+  in the same folder: a `KroolWorldUI seen 1` header, then the Player.m_knownRecipes names (item names for
+  recipes, piece names for pieces) the player has pointed at. Made from everything known at the first
+  Player.Load with no file, so an existing character gets no flood of dots. Another version's header: left
+  alone, session-only list (this session's unlocks still get dots). Empty or damaged: copied to .bad, made again.
   Not testable in game by an agent: the store's Open/Save/Read/Write are plain file code, so check them from a
   console project that references the built DLL (name its assembly `SettingsDoc` for InternalsVisibleTo; the
   game has a global `Console` class, so write `System.Console`).
@@ -194,6 +199,15 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   Build materials: in place mode, right of the build HUD's `SelectedInfo` box (found under
   Hud.m_buildHud by name, placed from its world corners), bottom-aligned with it. Build support
   note: centered above that same box.
+- The build menu players use is `BuildUi` (Hud.m_buildUi): pooled `BuildUiPieceButton`s set up again per list
+  (Setup), `BuildUiTagButton`s on the left, four `IPieceList` tabs (By Usage, By Material, Recent,
+  Favorites; GetAvailablePiecesWithTag(-1) is a whole list). BuildUi.OnHoverPiece fires for mouse hover
+  and controller moves, and also from the game's own selecting (OpenBuildMenu, and SelectFirstAvailableButton
+  from Update on a controller in a list without tags), which NewRecipes ignores. A look counts after 0.4 s
+  of rest (Unity sends pointer enter to rows scrolling under a still cursor). Crafting on a controller:
+  only up/down presses count; CraftingTabs' D-pad left/right rebuilds the list and the game reselects row 0.
+  Crafting rows are rebuilt on every UpdateRecipeList; `m_selectedRecipe` keeps its old pair (and old,
+  destroyed InterfaceElement) across rebuilds when the same recipe stays selected, so go by its Recipe.
 - Building support (WearNTear.UpdateSupport) is re-run about once a second per loaded piece by its
   owner (WearNTearUpdater) and synced in the ZDO; no "who rests on whom" is stored. SupportModel
   mirrors the rule read-only; keep it in step with the game's code after a game update. Piece tints

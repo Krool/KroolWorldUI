@@ -36,6 +36,7 @@ craft_sort_name = Όνομα
 craft_sort_type = Τύπος
 craft_sort_level = Επίπεδο σταθμού
 craft_pad_hint = $1 (D-pad αριστερά/δεξιά)
+craft_new_count = Νέα: $1
 food_running_low = Τελειώνει
 food_can_eat_again = Μπορείς να φας ξανά
 food_can_eat = μπορείς να φας

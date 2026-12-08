@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Platí, když Řazení není Výchozí.
 s_Crafting_SortButton = Tlačítko řazení
 s_Crafting_SortButton_d = Tlačítko pod seznamem, které mění řazení. Pravé tlačítko myši vrací zpět.
 
+# New Recipes
+sec_NewRecipes = Nové recepty
+s_NewRecipes_Enabled = Zapnuto
+s_NewRecipes_Enabled_d = Tečka u receptů a stavebních dílů, které máš odemčené, ale ještě sis je neprohlédl, a u záložek, které je obsahují. Najeď na ně nebo je vyber a tečka zmizí.
+
 # Day Night Bar
 sec_DayNightBar = Pruh dne a noci
 s_DayNightBar_Enabled = Zapnuto

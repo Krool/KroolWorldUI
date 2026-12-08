@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Gebruikt als Sortering niet Standaard is.
 s_Crafting_SortButton = Sorteerknop
 s_Crafting_SortButton_d = Een knop onder de lijst die de sorteervolgorde wisselt. Rechtsklik gaat terug.
 
+# New Recipes
+sec_NewRecipes = Nieuwe recepten
+s_NewRecipes_Enabled = Ingeschakeld
+s_NewRecipes_Enabled_d = Een stip op recepten en bouwdelen die je hebt vrijgespeeld maar nog niet hebt bekeken, en op de tabbladen waar ze in staan. Wijs er een aan of selecteer hem en de stip verdwijnt.
+
 # Day Night Bar
 sec_DayNightBar = Dag-nachtbalk
 s_DayNightBar_Enabled = Ingeschakeld

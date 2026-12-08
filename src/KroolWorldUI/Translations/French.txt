@@ -42,6 +42,7 @@ craft_sort_name = Nom
 craft_sort_type = Type
 craft_sort_level = Niveau d'établi
 craft_pad_hint = $1 (croix gauche/droite)
+craft_new_count = Nouveautés : $1
 
 food_running_low = Bientôt épuisé
 food_can_eat_again = Vous pouvez remanger

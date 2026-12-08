@@ -36,6 +36,7 @@ craft_sort_name = Nimi
 craft_sort_type = Tyyppi
 craft_sort_level = Aseman taso
 craft_pad_hint = $1 (ristiohjain vas./oik.)
+craft_new_count = Uusia: $1
 food_running_low = Loppumassa
 food_can_eat_again = Voi syödä taas
 food_can_eat = voi syödä

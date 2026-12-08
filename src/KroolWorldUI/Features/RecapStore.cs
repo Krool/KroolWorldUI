@@ -170,7 +170,7 @@ namespace KroolWorldUI.Features
             }
         }
 
-        private static string SafeName(string file)
+        internal static string SafeName(string file)
         {
             var sb = new StringBuilder(file.Length);
             foreach (char c in file)

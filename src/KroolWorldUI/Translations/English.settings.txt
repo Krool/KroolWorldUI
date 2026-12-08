@@ -341,6 +341,11 @@ s_Crafting_CraftableFirst_w = Used when Sort is not Default.
 s_Crafting_SortButton = Sort Button
 s_Crafting_SortButton_d = A button under the list that changes the sort order. Right-click goes back.
 
+# New Recipes
+sec_NewRecipes = New Recipes
+s_NewRecipes_Enabled = Enabled
+s_NewRecipes_Enabled_d = A dot on recipes and build pieces you have unlocked but not looked at yet, and on the tabs that hold them. Point at one or select it and the dot goes.
+
 # Day Night Bar
 sec_DayNightBar = Day Night Bar
 s_DayNightBar_Enabled = Enabled

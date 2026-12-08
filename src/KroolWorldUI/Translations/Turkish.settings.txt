@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Sıra Varsayılan değilse geçerlidir.
 s_Crafting_SortButton = Sıralama Düğmesi
 s_Crafting_SortButton_d = Listenin altında sıralamayı değiştiren bir düğme. Sağ tık bir önceki sıraya döner.
 
+# New Recipes
+sec_NewRecipes = Yeni tarifler
+s_NewRecipes_Enabled = Etkin
+s_NewRecipes_Enabled_d = Açtığın ama henüz bakmadığın tariflerde ve yapı parçalarında, ve onları içeren sekmelerde bir nokta. Üzerine gel ya da seç, nokta kaybolur.
+
 # Day Night Bar
 sec_DayNightBar = Gün Gece Çubuğu
 s_DayNightBar_Enabled = Etkin

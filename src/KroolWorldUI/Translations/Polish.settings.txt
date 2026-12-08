@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Działa, gdy Sortowanie nie jest Domyślnie.
 s_Crafting_SortButton = Przycisk sortowania
 s_Crafting_SortButton_d = Przycisk pod listą, który zmienia kolejność sortowania. Prawy przycisk myszy cofa.
 
+# New Recipes
+sec_NewRecipes = Nowe przepisy
+s_NewRecipes_Enabled = Włączone
+s_NewRecipes_Enabled_d = Kropka na przepisach i elementach budowlanych, które odblokowałeś, ale jeszcze ich nie oglądałeś, oraz na kartach, które je zawierają. Wskaż jeden lub go wybierz, a kropka zniknie.
+
 # Day Night Bar
 sec_DayNightBar = Pasek dnia i nocy
 s_DayNightBar_Enabled = Włączone

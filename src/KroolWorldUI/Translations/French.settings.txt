@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Utilisé quand Tri ne vaut pas Par défaut.
 s_Crafting_SortButton = Bouton de tri
 s_Crafting_SortButton_d = Un bouton sous la liste qui change l'ordre de tri. Le clic droit revient en arrière.
 
+# New Recipes
+sec_NewRecipes = Nouvelles recettes
+s_NewRecipes_Enabled = Activé
+s_NewRecipes_Enabled_d = Un point sur les recettes et pièces de construction débloquées que vous n'avez pas encore regardées, et sur les onglets qui les contiennent. Survolez-en une ou sélectionnez-la et le point disparaît.
+
 # Day Night Bar
 sec_DayNightBar = Barre jour/nuit
 s_DayNightBar_Enabled = Activé

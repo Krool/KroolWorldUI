@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Csak ha Rendezés nem Alapértelmezett.
 s_Crafting_SortButton = Rendezés gomb
 s_Crafting_SortButton_d = Gomb a lista alatt, amely a rendezést váltja. Jobb klikk visszalép.
 
+# New Recipes
+sec_NewRecipes = Új receptek
+s_NewRecipes_Enabled = Bekapcsolva
+s_NewRecipes_Enabled_d = Egy pötty a feloldott, de még meg nem nézett recepteken és építőelemeken, és az őket tartalmazó füleken. Mutass rá vagy válaszd ki, és a pötty eltűnik.
+
 # Day Night Bar
 sec_DayNightBar = Nappal-éjszaka sáv
 s_DayNightBar_Enabled = Bekapcsolva

@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Notað þegar Röðun er ekki Sjálfgefið.
 s_Crafting_SortButton = Röðunarhnappur
 s_Crafting_SortButton_d = Hnappur undir listanum sem breytir röðuninni. Hægrismellur fer til baka.
 
+# New Recipes
+sec_NewRecipes = Nýjar uppskriftir
+s_NewRecipes_Enabled = Virkt
+s_NewRecipes_Enabled_d = Punktur á uppskriftum og byggingarhlutum sem þú hefur opnað en ekki skoðað enn, og á flipunum sem geyma þá. Bentu á eitt eða veldu það og punkturinn hverfur.
+
 # Day Night Bar
 sec_DayNightBar = Dægurstika
 s_DayNightBar_Enabled = Virkt

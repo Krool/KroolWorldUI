@@ -42,6 +42,7 @@ craft_sort_name = Ime
 craft_sort_type = Vrsta
 craft_sort_level = Nivo stanice
 craft_pad_hint = $1 (D-pad lijevo/desno)
+craft_new_count = Novo: $1
 
 food_running_low = Ističe
 food_can_eat_again = Možeš opet jesti

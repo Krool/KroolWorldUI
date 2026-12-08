@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = '정렬' 설정이 '기본'이 아닐 때 사용.
 s_Crafting_SortButton = 정렬 버튼
 s_Crafting_SortButton_d = 목록 아래에서 정렬 순서를 바꾸는 버튼. 우클릭하면 이전 순서로 돌아갑니다.
 
+# New Recipes
+sec_NewRecipes = 새 레시피
+s_NewRecipes_Enabled = 사용
+s_NewRecipes_Enabled_d = 해금했지만 아직 보지 않은 레시피와 건축물, 그리고 그것이 들어 있는 탭에 점을 표시합니다. 가리키거나 선택하면 점이 사라집니다.
+
 # Day Night Bar
 sec_DayNightBar = 낮밤 바
 s_DayNightBar_Enabled = 사용

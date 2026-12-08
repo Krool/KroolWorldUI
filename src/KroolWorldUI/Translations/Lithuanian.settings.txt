@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Galioja, kai Rikiavimas nėra Numatyta.
 s_Crafting_SortButton = Rikiavimo mygtukas
 s_Crafting_SortButton_d = Mygtukas po sąrašu, keičiantis rikiavimo tvarką. Dešinysis pelės klavišas grąžina atgal.
 
+# New Recipes
+sec_NewRecipes = Nauji receptai
+s_NewRecipes_Enabled = Įjungta
+s_NewRecipes_Enabled_d = Taškas prie receptų ir statybos dalių, kuriuos atrakinai, bet dar nepažiūrėjai, ir prie skirtukų, kuriuose jie yra. Užvesk žymeklį arba pasirink, ir taškas dings.
+
 # Day Night Bar
 sec_DayNightBar = Paros juosta
 s_DayNightBar_Enabled = Įjungta

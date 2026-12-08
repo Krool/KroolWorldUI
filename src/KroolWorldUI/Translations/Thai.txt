@@ -36,6 +36,7 @@ craft_sort_name = ชื่อ
 craft_sort_type = ประเภท
 craft_sort_level = เลเวลโต๊ะสร้าง
 craft_pad_hint = $1 (D-pad ซ้าย/ขวา)
+craft_new_count = ใหม่: $1
 food_running_low = ใกล้หมด
 food_can_eat_again = กินได้อีกแล้ว
 food_can_eat = กินได้

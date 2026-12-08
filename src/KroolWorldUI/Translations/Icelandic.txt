@@ -42,6 +42,7 @@ craft_sort_name = Nafn
 craft_sort_type = Tegund
 craft_sort_level = Gæði vinnustöðvar
 craft_pad_hint = $1 (stýrikross vinstri/hægri)
+craft_new_count = Nýtt: $1
 
 food_running_low = Að klárast
 food_can_eat_again = Má borða aftur

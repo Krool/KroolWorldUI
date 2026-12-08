@@ -88,6 +88,8 @@ namespace KroolWorldUI.Features
 
         private static Category _current = Category.All;      // what the list shows now
         private static readonly int[] _counts = new int[8];
+        private static readonly int[] _newCounts = new int[8];  // of those, not looked at yet (NewRecipes)
+        private static readonly List<Recipe> _newRows = new List<Recipe>(); // new when listed, filtered or not
         private static readonly Dictionary<string, Category> _perStation = new Dictionary<string, Category>();
         private static readonly List<UnityEngine.Object> _owned = new List<UnityEngine.Object>(); // drawn icons
         private static bool _padLabel;             // the sort button shows the controller hint
@@ -99,6 +101,7 @@ namespace KroolWorldUI.Features
             public Image Icon;
             public Image Selected;
             public UITooltip Tooltip;
+            public Image NewDot;
         }
 
         // Built on first use, not in a static initializer: tools\SettingsDoc runs BindConfig outside the game.
@@ -202,6 +205,13 @@ namespace KroolWorldUI.Features
             foreach (var row in rows)
                 _counts[(int)CategoryOf(RecipeOf(row))]++;
             _counts[0] = rows.Count;
+
+            // New recipes, kept so pointing at one can update the tabs without a rebuild.
+            _newRows.Clear();
+            foreach (var row in rows)
+                if (ItemOf(row) == null && NewRecipes.IsNew(RecipeOf(row)))
+                    _newRows.Add(RecipeOf(row));
+            CountNew();
 
             // Tabs only help when there are at least two kinds of thing to choose between.
             int kinds = 0;
@@ -471,11 +481,41 @@ namespace KroolWorldUI.Features
                 rt.anchoredPosition = new Vector2(k++ * (w + gap), 0f);
                 rt.sizeDelta = new Vector2(w, BarHeight);
                 slot.Selected.enabled = slot.Category == _current;
+                int fresh = _newCounts[(int)slot.Category];
+                if (slot.NewDot != null && slot.NewDot.gameObject.activeSelf != fresh > 0)
+                    slot.NewDot.gameObject.SetActive(fresh > 0);
                 if (slot.Tooltip != null)
                 {
                     slot.Tooltip.m_topic = "";
-                    slot.Tooltip.m_text = $"{L10n.T(CategoryKeys[(int)slot.Category])} ({_counts[(int)slot.Category]})";
+                    slot.Tooltip.m_text = $"{L10n.T(CategoryKeys[(int)slot.Category])} ({_counts[(int)slot.Category]})"
+                        + (fresh > 0 ? "\n" + L10n.T("craft_new_count", fresh.ToString(L10n.Culture)) : "");
                 }
+            }
+        }
+
+        private static void CountNew()
+        {
+            Array.Clear(_newCounts, 0, _newCounts.Length);
+            foreach (var recipe in _newRows)
+            {
+                if (!NewRecipes.IsNew(recipe))
+                    continue;
+                _newCounts[(int)CategoryOf(recipe)]++;
+                _newCounts[0]++;
+            }
+        }
+
+        /// <summary>After a recipe was looked at: the tabs' dots and counts again, without rebuilding the list.</summary>
+        internal static void RefreshNew()
+        {
+            try
+            {
+                CountNew();
+                UpdateSlots();
+            }
+            catch (Exception e)
+            {
+                Plugin.Log.LogError($"Crafting tabs: {e}");
             }
         }
 
@@ -656,7 +696,9 @@ namespace KroolWorldUI.Features
                     tip = slotGo.AddComponent<UITooltip>();
                     tip.m_tooltipPrefab = tooltipPrefab;
                 }
-                _slots[i] = new Slot { Category = cat, Button = button, Icon = icon, Selected = sel, Tooltip = tip };
+                var dot = NewRecipes.NewDot(rt, 14f, new Vector2(1f, 1f), new Vector2(-6f, -6f));
+                dot.gameObject.SetActive(false);
+                _slots[i] = new Slot { Category = cat, Button = button, Icon = icon, Selected = sel, Tooltip = tip, NewDot = dot };
             }
         }
 

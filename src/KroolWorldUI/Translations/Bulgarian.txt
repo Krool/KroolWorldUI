@@ -42,6 +42,7 @@ craft_sort_name = Име
 craft_sort_type = Вид
 craft_sort_level = Ниво на пост
 craft_pad_hint = $1 (DPad наляво/надясно)
+craft_new_count = Нови: $1
 
 food_running_low = Свършва
 food_can_eat_again = Може да ядеш пак

@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Vrijedi kad „Redoslijed“ nije „Zadano“.
 s_Crafting_SortButton = Gumb za redoslijed
 s_Crafting_SortButton_d = Gumb ispod popisa koji mijenja redoslijed. Desni klik vraća natrag.
 
+# New Recipes
+sec_NewRecipes = Novi recepti
+s_NewRecipes_Enabled = Uključeno
+s_NewRecipes_Enabled_d = Točka na receptima i građevinskim dijelovima koje si otključao, a još ih nisi pogledao, i na karticama koje ih sadrže. Pokaži na jedan ili ga odaberi i točka nestaje.
+
 # Day Night Bar
 sec_DayNightBar = Traka dana i noći
 s_DayNightBar_Enabled = Uključeno

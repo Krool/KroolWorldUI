@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Brukes når Sortering ikke er Standard.
 s_Crafting_SortButton = Sorteringsknapp
 s_Crafting_SortButton_d = En knapp under listen som bytter sorteringsrekkefølge. Høyreklikk går tilbake.
 
+# New Recipes
+sec_NewRecipes = Nye oppskrifter
+s_NewRecipes_Enabled = Aktivert
+s_NewRecipes_Enabled_d = En prikk på oppskrifter og byggedeler du har låst opp, men ikke sett på ennå, og på fanene som har dem. Pek på en eller velg den, så forsvinner prikken.
+
 # Day Night Bar
 sec_DayNightBar = Dag/natt-stolpe
 s_DayNightBar_Enabled = Aktivert

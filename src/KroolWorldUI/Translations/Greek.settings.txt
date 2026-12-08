@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Ισχύει όταν η Σειρά δεν είν�
 s_Crafting_SortButton = Κουμπί σειράς
 s_Crafting_SortButton_d = Ένα κουμπί κάτω από τη λίστα που αλλάζει τη σειρά. Το δεξί κλικ γυρίζει πίσω.
 
+# New Recipes
+sec_NewRecipes = Νέες συνταγές
+s_NewRecipes_Enabled = Ενεργό
+s_NewRecipes_Enabled_d = Μια κουκκίδα σε συνταγές και κομμάτια κατασκευής που ξεκλείδωσες αλλά δεν έχεις δει ακόμα, και στις καρτέλες που τα περιέχουν. Δείξε ή επίλεξέ το και η κουκκίδα φεύγει.
+
 # Day Night Bar
 sec_DayNightBar = Μπάρα ημέρας-νύχτας
 s_DayNightBar_Enabled = Ενεργό

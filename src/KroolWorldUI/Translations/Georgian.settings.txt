@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = მოქმედებს, როცა „დ�
 s_Crafting_SortButton = დალაგების ღილაკი
 s_Crafting_SortButton_d = ღილაკი სიის ქვემოთ, რომელიც ცვლის დალაგებას. მარჯვენა დაწკაპუნება წინაზე აბრუნებს.
 
+# New Recipes
+sec_NewRecipes = ახალი რეცეპტები
+s_NewRecipes_Enabled = ჩართული
+s_NewRecipes_Enabled_d = წერტილი იმ რეცეპტებსა და სამშენებლო ნაწილებზე, რომლებიც გახსენი, მაგრამ ჯერ არ გინახავს, და იმ ჩანართებზე, სადაც ისინია. მიიტანე მაჩვენებელი ან აირჩიე და წერტილი გაქრება.
+
 # Day Night Bar
 sec_DayNightBar = დღე-ღამის ზოლი
 s_DayNightBar_Enabled = ჩართული

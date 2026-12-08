@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Важи кога „Редослед“ не е �
 s_Crafting_SortButton = Копче за редослед
 s_Crafting_SortButton_d = Копче под листата што го менува редоследот. Десен клик враќа назад.
 
+# New Recipes
+sec_NewRecipes = Нови рецепти
+s_NewRecipes_Enabled = Вклучено
+s_NewRecipes_Enabled_d = Точка на рецептите и градежните делови што си ги отклучил, а уште не си ги погледнал, и на картичките што ги содржат. Покажи на еден или избери го и точката исчезнува.
+
 # Day Night Bar
 sec_DayNightBar = Лента ден и ноќ
 s_DayNightBar_Enabled = Вклучено

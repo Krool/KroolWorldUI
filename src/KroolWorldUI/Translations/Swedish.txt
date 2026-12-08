@@ -42,6 +42,7 @@ craft_sort_name = Namn
 craft_sort_type = Typ
 craft_sort_level = Verkstadsnivå
 craft_pad_hint = $1 (styrkors vänster/höger)
+craft_new_count = Nya: $1
 
 food_running_low = Tar snart slut
 food_can_eat_again = Kan äta igen

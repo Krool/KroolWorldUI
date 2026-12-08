@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = ใช้เมื่อ “การเรีย�
 s_Crafting_SortButton = ปุ่มเรียง
 s_Crafting_SortButton_d = ปุ่มใต้รายการที่ใช้เปลี่ยนการเรียง คลิกขวาเพื่อย้อนกลับ
 
+# New Recipes
+sec_NewRecipes = สูตรใหม่
+s_NewRecipes_Enabled = เปิดใช้
+s_NewRecipes_Enabled_d = จุดบนสูตรและชิ้นส่วนก่อสร้างที่ปลดล็อกแล้วแต่ยังไม่ได้ดู และบนแท็บที่มีของเหล่านั้น ชี้หรือเลือกแล้วจุดจะหายไป
+
 # Day Night Bar
 sec_DayNightBar = แถบกลางวันกลางคืน
 s_DayNightBar_Enabled = เปิดใช้

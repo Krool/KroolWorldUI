@@ -42,6 +42,7 @@ craft_sort_name = 名前
 craft_sort_type = 種類
 craft_sort_level = 設備レベル
 craft_pad_hint = $1（十字キー左右）
+craft_new_count = 新規：$1
 
 food_running_low = もうすぐ切れる
 food_can_eat_again = また食べられる

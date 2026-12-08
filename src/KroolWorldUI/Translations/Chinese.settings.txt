@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = 排序不是“默认”时生效。
 s_Crafting_SortButton = 排序按钮
 s_Crafting_SortButton_d = 列表下方用于切换排序方式的按钮。右键点击可切回上一个。
 
+# New Recipes
+sec_NewRecipes = 新配方
+s_NewRecipes_Enabled = 启用
+s_NewRecipes_Enabled_d = 在已解锁但还没看过的配方和建筑部件上显示一个点，包含它们的标签页上也有。指向或选中它，点就会消失。
+
 # Day Night Bar
 sec_DayNightBar = 昼夜条
 s_DayNightBar_Enabled = 启用

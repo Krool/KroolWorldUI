@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Vaikuttaa, kun Järjestys ei ole Oletus.
 s_Crafting_SortButton = Järjestyspainike
 s_Crafting_SortButton_d = Listan alla oleva painike, joka vaihtaa järjestystä. Oikea napsautus palaa edelliseen.
 
+# New Recipes
+sec_NewRecipes = Uudet reseptit
+s_NewRecipes_Enabled = Käytössä
+s_NewRecipes_Enabled_d = Piste resepteissä ja rakennusosissa, jotka olet avannut mutta joita et ole vielä katsonut, sekä välilehdissä, joissa ne ovat. Osoita tai valitse se, niin piste katoaa.
+
 # Day Night Bar
 sec_DayNightBar = Vuorokausipalkki
 s_DayNightBar_Enabled = Käytössä

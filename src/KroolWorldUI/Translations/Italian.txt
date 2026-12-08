@@ -42,6 +42,7 @@ craft_sort_name = Nome
 craft_sort_type = Tipo
 craft_sort_level = Livello banco
 craft_pad_hint = $1 (croce sx/dx)
+craft_new_count = Nuovi: $1
 
 food_running_low = In esaurimento
 food_can_eat_again = Puoi mangiare di nuovo

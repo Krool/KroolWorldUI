@@ -42,6 +42,7 @@ craft_sort_name = 이름
 craft_sort_type = 종류
 craft_sort_level = 작업대 레벨
 craft_pad_hint = $1 (방향 패드 좌/우)
+craft_new_count = 새 항목: $1
 
 food_running_low = 곧 소진
 food_can_eat_again = 다시 먹기 가능

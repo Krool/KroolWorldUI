@@ -42,6 +42,7 @@ craft_sort_name = Nome
 craft_sort_type = Tipo
 craft_sort_level = Nível da bancada
 craft_pad_hint = $1 (D-pad esq./dir.)
+craft_new_count = Novidades: $1
 
 food_running_low = A acabar
 food_can_eat_again = Podes comer de novo

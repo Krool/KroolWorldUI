@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Gilt, wenn Sortierung nicht Standard ist.
 s_Crafting_SortButton = Sortierknopf
 s_Crafting_SortButton_d = Ein Knopf unter der Liste, der die Sortierung wechselt. Rechtsklick geht zurück.
 
+# New Recipes
+sec_NewRecipes = Neue Rezepte
+s_NewRecipes_Enabled = Aktiviert
+s_NewRecipes_Enabled_d = Ein Punkt an Rezepten und Bauteilen, die du freigeschaltet, aber noch nicht angesehen hast, und an den Tabs, in denen sie stehen. Zeig darauf oder wähle es aus, dann verschwindet der Punkt.
+
 # Day Night Bar
 sec_DayNightBar = Tag-Nacht-Leiste
 s_DayNightBar_Enabled = Aktiviert

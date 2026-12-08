@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = Darbojas, ja Kārtošana nav Noklusējums.
 s_Crafting_SortButton = Kārtošanas poga
 s_Crafting_SortButton_d = Poga zem saraksta, kas maina kārtošanas secību. Labais klikšķis atgriež atpakaļ.
 
+# New Recipes
+sec_NewRecipes = Jaunas receptes
+s_NewRecipes_Enabled = Ieslēgts
+s_NewRecipes_Enabled_d = Punkts pie receptēm un būvelementiem, ko esi atbloķējis, bet vēl neesi apskatījis, un pie cilnēm, kurās tie ir. Norādi uz to vai izvēlies, un punkts pazūd.
+
 # Day Night Bar
 sec_DayNightBar = Dienas un nakts josla
 s_DayNightBar_Enabled = Ieslēgts

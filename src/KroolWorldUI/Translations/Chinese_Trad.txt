@@ -42,6 +42,7 @@ craft_sort_name = 名稱
 craft_sort_type = 類型
 craft_sort_level = 設施等級
 craft_pad_hint = $1（方向鍵左/右）
+craft_new_count = 新的：$1
 
 food_running_low = 即將耗盡
 food_can_eat_again = 可再次進食

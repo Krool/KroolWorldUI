@@ -36,6 +36,7 @@ craft_sort_name = Názov
 craft_sort_type = Typ
 craft_sort_level = Úroveň pracoviska
 craft_pad_hint = $1 (D-pad vľavo/vpravo)
+craft_new_count = Nové: $1
 food_running_low = Dochádza
 food_can_eat_again = Môžeš znova jesť
 food_can_eat = môžeš jesť

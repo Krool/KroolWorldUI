@@ -42,6 +42,7 @@ craft_sort_name = Naam
 craft_sort_type = Type
 craft_sort_level = Stationslevel
 craft_pad_hint = $1 (D-pad links/rechts)
+craft_new_count = Nieuw: $1
 
 food_running_low = Raakt op
 food_can_eat_again = Weer eetbaar

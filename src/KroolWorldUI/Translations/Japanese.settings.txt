@@ -339,6 +339,11 @@ s_Crafting_CraftableFirst_w = 「並び替え」が「標準」以外のとき�
 s_Crafting_SortButton = 並び替えボタン
 s_Crafting_SortButton_d = リストの下に並び順を切り替えるボタンを表示します。右クリックで前に戻ります。
 
+# New Recipes
+sec_NewRecipes = 新しいレシピ
+s_NewRecipes_Enabled = 有効
+s_NewRecipes_Enabled_d = 解放したがまだ見ていないレシピと建築パーツ、そしてそれを含むタブに点を表示します。ポイントするか選択すると点は消えます。
+
 # Day Night Bar
 sec_DayNightBar = 昼夜バー
 s_DayNightBar_Enabled = 有効

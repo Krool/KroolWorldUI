@@ -42,6 +42,7 @@ craft_sort_name = Назва
 craft_sort_type = Тип
 craft_sort_level = Рівень верстата
 craft_pad_hint = $1 (хрестовина ліворуч/праворуч)
+craft_new_count = Нових: $1
 
 food_running_low = Закінчується
 food_can_eat_again = Можна їсти знову
