@@ -1,6 +1,6 @@
 {
   "name": "Krool_World_UI",
-  "version_number": "0.19.0",
+  "version_number": "0.19.1",
   "website_url": "https://github.com/Krool/KroolWorldUI",
   "description": "HUD/UI: character stats, resistances, death recap, boss damage/DPS meter, compass, skill XP bars, carry weight, food and mead timers, build materials/support, crafting tabs, day/night clock, countdowns, low ammo, bench pins, auto repair. Client-side.",
   "dependencies": [
