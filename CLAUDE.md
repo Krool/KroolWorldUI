@@ -145,7 +145,12 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   Day/night bar: child of Minimap.m_smallRoot (its own canvas), in the 40 px above the minimap.
   Stats window: a clone of InventoryGui.m_skillsDialog (SkillsFrame, its scroll list, Closebuttons),
   sibling of the Skills dialog under the inventory's `root`; tabs cloned from m_tabCraft. Its root is
-  added to every inventory UIGamePad's m_blockingElements, as the game's dialogs are. Armor button:
+  added to every inventory UIGamePad's m_blockingElements, as the game's dialogs are. A clone copies
+  whatever another UI mod left on the source: SeneaL UI hides m_skillsDialog with a CanvasGroup at
+  alpha 0, blocksRaycasts and interactable off, so StatsPanel.Open turns both back on (0.21.1; before,
+  the window drew but every click and hover went through to SeneaL's inventory). SeneaL also
+  deactivates the vanilla `Armor` box, which takes our armor button with it: under SeneaL only the
+  key (or controller button) opens the window. SeneaL's own overlays sit in nested canvases at sortingOrder 28000-32600. Armor button:
   an invisible raycast Image over the inventory's `Armor` box (ExtraSlots moves that box; ours moves
   with it), mark in its top-right corner. Quick Stack Store Sort Trash builds its trash can by
   Instantiate-ing the whole `Armor` box on the first InventoryGui.Show, children included, so

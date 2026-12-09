@@ -472,6 +472,11 @@ namespace KroolWorldUI.Features
                 gameObject.SetActive(true);
                 _group.alpha = 0f;
             }
+            // This window is a copy of the Skills dialog, CanvasGroup included. SeneaL UI hides that
+            // dialog by turning its group off (alpha 0, no raycasts, not interactable): the copy then
+            // drew but let every click, wheel notch and hover through to SeneaL's inventory under it.
+            _group.blocksRaycasts = true;
+            _group.interactable = true;
             transform.SetAsLastSibling();
             Layout();
             Show(tab);
