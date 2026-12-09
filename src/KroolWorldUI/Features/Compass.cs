@@ -9,19 +9,22 @@ namespace KroolWorldUI.Features
 {
     /// <summary>
     /// A PUBG-style compass strip at the top center: a narrow window of headings that scrolls as
-    /// the camera turns, a heading readout for call-outs ("wolves at 210"), and markers for
-    /// friends and nearby map pins. North is +Z, like the map. Read-only.
+    /// the camera turns, a heading readout for call-outs ("wolves at 210") with a wind arrow beside it,
+    /// and markers for friends and nearby map pins. North is +Z, like the map. Read-only.
     /// </summary>
     internal static class Compass
     {
         internal enum DistanceMode { Focused, AllMarkers, Off }
         internal enum NameMode { Focused, Always, Off }
+        internal enum WindMode { Always, Sailing, Off }
 
         internal static ConfigEntry<bool> Enabled;
         internal static ConfigEntry<bool> Heading;
         internal static ConfigEntry<bool> HeadingDirection;
         internal static ConfigEntry<bool> FocusInfo;
         internal static ConfigEntry<DistanceMode> Distance;
+        internal static ConfigEntry<WindMode> Wind;
+        internal static ConfigEntry<float> WindRange;
         internal static ConfigEntry<bool> Friends;
         internal static ConfigEntry<NameMode> FriendNames;
         internal static ConfigEntry<bool> Pings;
@@ -45,7 +48,7 @@ namespace KroolWorldUI.Features
         internal static void BindConfig(ConfigFile config)
         {
             Enabled = config.Bind(Section, "Enabled", true,
-                "A compass strip at the top of the screen: your heading, friends and nearby map pins.");
+                "A compass strip at the top of the screen: your heading, the wind, friends and nearby map pins.");
 
             const string readout = "Readout";
             Heading = config.Bind(Section, "Heading", true,
@@ -58,6 +61,15 @@ namespace KroolWorldUI.Features
             Distance = config.Bind(Section, "Distance", DistanceMode.Focused,
                 ConfigText.Desc("Focused: the distance of the marker you look at. All Markers: a distance under " +
                                 "every marker. Off: none.", group: readout));
+            Wind = config.Bind(Section, "Wind", WindMode.Always,
+                ConfigText.Desc("An arrow beside the heading that points where the wind blows; up is the way you face. " +
+                                "While a ship near you is steered it brightens, and a line on the scale marks the " +
+                                "headings a sail can't use. Always: faint the rest of the time. Sailing: only then. Off: none.",
+                    group: readout));
+            WindRange = config.Bind(Section, "WindRange", 50f,
+                ConfigText.Desc("How near a steered ship must be, in meters. The ship you are on always counts.",
+                    new AcceptableValueRange<float>(10f, 200f), readout,
+                    () => Wind.Value != WindMode.Off, "Wind is not Off", 5f));
 
             const string markers = "Markers";
             Friends = config.Bind(Section, "Friends", true,
@@ -137,6 +149,12 @@ namespace KroolWorldUI.Features
         private const float FocusDegrees = 6f;      // either side of center that counts as looking at it
         private const float FocusScale = 1.3f;
         private const float MaxDt = 0.05f;
+        private const float WindArrow = 14f;
+        private const float WindFaint = 0.4f;   // the arrow's alpha in Always mode while no ship near you is steered
+        private const float NoGoHeight = 3f;
+        // Ship.GetWindAngleFactor gives a sail no force within acos(0.8) = 36.9 degrees of heading straight
+        // into the wind, and full force from acos(0.75) = 41.4. The line ends halfway, softened over 5 degrees.
+        private const float NoGoHalf = 39.1f;
 
         private static readonly Color[] FriendColors =
         {
@@ -148,7 +166,7 @@ namespace KroolWorldUI.Features
         // Rebuilt 3 seconds after an error, up to 3 times in a row (issue #1: one error used to
         // turn the compass off until the next login).
         private static readonly HudKit.FailFlag _failed = new HudKit.FailFlag(3f, 3);
-        private static Sprite _triangle, _ring;
+        private static Sprite _triangle, _ring, _arrow;
         private static Texture2D _band;
         private static AccessTools.FieldRef<Minimap, List<Minimap.PinData>> _pins;
         private static readonly Vector3[] Corners = new Vector3[4];
@@ -173,6 +191,11 @@ namespace KroolWorldUI.Features
         private float _shown;                 // 0..1 whole-compass fade
         private float _offset, _offsetVel;    // smoothed top offset
         private bool _offsetSet;
+        private float _readoutY;
+        private Image _wind;                  // arrow left of the heading, pointing where the wind blows
+        private float _windAlpha, _noGoAlpha;
+        private bool _sailing;                // a ship near you is steered; refreshed with the markers
+        private readonly Image[] _noGo = new Image[72];   // one per 5 degrees, under the ticks
         private Sprite _playerIcon;
         private Hud _hud;
 
@@ -288,6 +311,18 @@ namespace KroolWorldUI.Features
             raw.texture = _band;
             raw.raycastTarget = false;
 
+            // The no-go line along the bottom of the scale, made before the ticks so they draw over it.
+            for (int i = 0; i < c._noGo.Length; i++)
+            {
+                var seg = HudKit.NewImage("nogo" + i * 5, c._strip, HudKit.Bad);
+                var rt = seg.rectTransform;
+                rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0f);
+                rt.pivot = new Vector2(0.5f, 0f);
+                rt.sizeDelta = new Vector2(5f, NoGoHeight);
+                seg.gameObject.SetActive(false);
+                c._noGo[i] = seg;
+            }
+
             for (int i = 0; i < c._ticks.Length; i++)
             {
                 int deg = i * 5;
@@ -333,6 +368,18 @@ namespace KroolWorldUI.Features
             hrt.pivot = new Vector2(0.5f, 1f);
             hrt.sizeDelta = new Vector2(80f, HeadingRow);
 
+            if (_arrow == null)
+                _arrow = ArrowSprite();
+            c._wind = HudKit.NewImage("wind", go.transform, HudKit.Parchment);
+            c._wind.sprite = _arrow;
+            var wrt = c._wind.rectTransform;
+            wrt.anchorMin = wrt.anchorMax = new Vector2(0.5f, 1f);
+            wrt.pivot = new Vector2(0.5f, 0.5f);
+            wrt.sizeDelta = new Vector2(WindArrow, WindArrow);
+            var windOutline = c._wind.gameObject.AddComponent<Outline>();
+            windOutline.effectColor = new Color(0f, 0f, 0f, 0.6f);
+            windOutline.effectDistance = new Vector2(1f, -1f);
+            c._wind.gameObject.SetActive(false);
 
             // Name and distance of the marker you are looking at, to the right of the heading.
             c._focus = HudKit.NewText(hud.m_healthText, go.transform, "focus", TextAlignmentOptions.TopLeft,
@@ -501,9 +548,93 @@ namespace KroolWorldUI.Features
             {
                 _nextRefresh = Time.time + RefreshInterval;
                 Collect(player);
+                _sailing = Compass.Wind.Value != Compass.WindMode.Off && ShipSteeredNear(player);
             }
             var focus = UpdateMarkers(player, heading, half, pxPerDeg, width, dt, animate);
+            UpdateWind(player, heading, half, pxPerDeg, dt);
             UpdateReadout(heading, focus, dt, animate);
+        }
+
+        /// <summary>
+        /// Whether you or a player near you steers a ship. Every client sees who holds a ship's helm
+        /// (ShipControlls keeps the steering player's ID in the ship's ZDO; HaveValidUser also wants
+        /// them on board). The ship you are on counts at any distance.
+        /// </summary>
+        private static bool ShipSteeredNear(Player player)
+        {
+            if (player.GetControlledShip() != null)
+                return true;
+            var mine = Ship.GetLocalShip();
+            float range = Compass.WindRange.Value;
+            var origin = player.transform.position;
+            foreach (var u in Ship.Instances)
+            {
+                if (!(u is Ship ship) || ship == null || ship.m_shipControlls == null)
+                    continue;
+                if (ship != mine && Utils.DistanceXZ(ship.transform.position, origin) > range)
+                    continue;
+                try
+                {
+                    if (ship.m_shipControlls.HaveValidUser())
+                        return true;
+                }
+                catch (System.Exception)
+                {
+                    // A ship half set up (or another mod's) without a net view: not steered.
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// The wind arrow beside the heading, and while a ship near you is steered, the line along the
+        /// scale over the headings a sail gets nothing from. The wind is one direction for the whole
+        /// world (EnvMan), so it is right anywhere outdoors.
+        /// </summary>
+        private void UpdateWind(Player player, float heading, float half, float pxPerDeg, float dt)
+        {
+            var mode = Compass.Wind.Value;
+            var env = EnvMan.instance;
+            bool outdoors = mode != Compass.WindMode.Off && env != null && !player.InInterior();
+            float arrowTarget = !outdoors ? 0f : _sailing ? 1f : mode == Compass.WindMode.Always ? WindFaint : 0f;
+            _windAlpha = Mathf.MoveTowards(_windAlpha, arrowTarget, dt / 0.35f);
+            _noGoAlpha = Mathf.MoveTowards(_noGoAlpha, outdoors && _sailing ? 1f : 0f, dt / 0.35f);
+
+            var dir = env != null ? env.GetWindDir() : Vector3.forward;
+            float blowsTo = Mathf.Atan2(dir.x, dir.z) * Mathf.Rad2Deg;
+            SetAlpha(_wind, _windAlpha);
+            if (_windAlpha > 0f)
+            {
+                var rt = _wind.rectTransform;
+                // Up is the way you face; turned clockwise as the wind's bearing goes past yours.
+                rt.localEulerAngles = new Vector3(0f, 0f, Mathf.DeltaAngle(blowsTo, heading));
+                // A little bigger in a strong wind: sails get 25% of their force in none, all of it in the strongest.
+                float s = Mathf.Lerp(0.85f, 1.15f, env != null ? env.GetWindIntensity() : 0.5f);
+                rt.localScale = new Vector3(s, s, 1f);
+            }
+
+            float upwind = blowsTo + 180f;
+            var bad = HudKit.Bad;
+            for (int i = 0; i < _noGo.Length; i++)
+            {
+                var seg = _noGo[i];
+                float bearing = i * 5f;
+                // Each piece covers 5 degrees; the two at the ends show the part of them inside.
+                float cover = _noGoAlpha > 0f
+                    ? Mathf.Clamp01((NoGoHalf - Mathf.Abs(Mathf.DeltaAngle(bearing, upwind))) / 5f + 0.5f)
+                    : 0f;
+                float delta = Mathf.DeltaAngle(heading, bearing);
+                float edge = Mathf.Abs(delta) / half;
+                bool on = cover > 0f && edge <= 1f;
+                if (seg.gameObject.activeSelf != on)
+                    seg.gameObject.SetActive(on);
+                if (!on)
+                    continue;
+                var rt = seg.rectTransform;
+                rt.anchoredPosition = new Vector2(delta * pxPerDeg, 0f);
+                rt.sizeDelta = new Vector2(5f * pxPerDeg, NoGoHeight);
+                seg.color = new Color(bad.r, bad.g, bad.b, 0.75f * cover * _noGoAlpha * EdgeFade(edge));
+            }
         }
 
         private static float Ease(float t) => t * t * (3f - 2f * t);
@@ -933,9 +1064,15 @@ namespace KroolWorldUI.Features
             _focusAlpha = Mathf.MoveTowards(_focusAlpha, focusOn ? 1f : 0f, dt / (focusOn ? 0.15f : 0.25f));
             _focusSlide = Mathf.MoveTowards(_focusSlide, 0f, dt / 0.2f);
             _focus.alpha = Ease(_focusAlpha);
-            float baseX = headingOn ? headingWidth * 0.5f + 10f : 0f;
-            _focusRect.pivot = new Vector2(headingOn ? 0f : 0.5f, 1f);
-            _focus.alignment = headingOn ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.Top;
+            // The wind arrow sits left of the heading, or under the center when the heading is off; then
+            // the readout starts right of it (kept there while the arrow waits for a ship, so it never jumps).
+            bool windOn = Compass.Wind.Value != Compass.WindMode.Off;
+            _wind.rectTransform.anchoredPosition = new Vector2(
+                headingOn ? -(headingWidth * 0.5f + 5f + WindArrow * 0.5f) : 0f, _readoutY - HeadingRow * 0.5f);
+            bool besideSomething = headingOn || windOn;
+            float baseX = headingOn ? headingWidth * 0.5f + 10f : windOn ? WindArrow * 0.5f + 8f : 0f;
+            _focusRect.pivot = new Vector2(besideSomething ? 0f : 0.5f, 1f);
+            _focus.alignment = besideSomething ? TextAlignmentOptions.TopLeft : TextAlignmentOptions.Top;
             _focusRect.anchoredPosition = new Vector2(baseX - 10f * Ease(_focusSlide), _focusRect.anchoredPosition.y);
         }
 
@@ -987,6 +1124,7 @@ namespace KroolWorldUI.Features
             _strip.anchoredPosition = new Vector2(0f, -markerRow);
             _pointer.anchoredPosition = new Vector2(0f, -(markerRow + LabelRow + TickRow));
             float readoutY = -(markerRow + LabelRow + TickRow + PointerSize);
+            _readoutY = readoutY;
             _heading.rectTransform.anchoredPosition = new Vector2(0f, readoutY);
             _focusRect.anchoredPosition = new Vector2(_focusRect.anchoredPosition.x, readoutY - 1f);
         }
@@ -1063,6 +1201,26 @@ namespace KroolWorldUI.Features
                     float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(n * 0.5f, n * 0.5f));
                     float a = Mathf.Clamp01(thick * 0.5f - Mathf.Abs(d - (r - thick * 0.5f)) + 0.5f);
                     tex.SetPixel(x, y, new Color(1f, 1f, 1f, a));
+                }
+            tex.Apply();
+            return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));
+        }
+
+        /// <summary>An arrow pointing up: a triangle head over a short shaft, centered so it turns in place.</summary>
+        private static Sprite ArrowSprite()
+        {
+            const int n = 32;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false)
+            {
+                hideFlags = HideFlags.HideAndDontSave, wrapMode = TextureWrapMode.Clamp,
+            };
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    float px = x + 0.5f - n * 0.5f, py = y + 0.5f;
+                    float head = Mathf.Min((1f - (py - 15f) / 16f) * 13f - Mathf.Abs(px), py - 15f);
+                    float shaft = Mathf.Min(3.5f - Mathf.Abs(px), Mathf.Min(py - 2f, 17f - py));
+                    tex.SetPixel(x, y, new Color(1f, 1f, 1f, Mathf.Clamp01(Mathf.Max(head, shaft) + 0.5f)));
                 }
             tex.Apply();
             return Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f));

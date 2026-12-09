@@ -9,7 +9,7 @@ schemaVersion = "0.0.1"
 namespace = "Krool"
 name = "Krool_World_UI"
 versionNumber = "0.20.1"
-description = "HUD/UI: character stats, resistances, death recap, boss damage/DPS, compass, skill XP, carry weight, food/mead timers, build materials/support, crafting tabs, new recipe dots, day/night bar, countdowns, low ammo, bench pins, auto repair. Client-side."
+description = "HUD/UI: character stats, resistances, death recap, boss damage/DPS, compass/wind, skill XP, carry weight, food/mead timer, build materials/support, crafting tabs, new recipe dots, day/night, countdowns, low ammo, bench pins, auto repair. Client-side."
 websiteUrl = "https://github.com/Krool/KroolWorldUI"
 containsNsfwContent = false
 

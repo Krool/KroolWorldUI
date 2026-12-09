@@ -124,6 +124,18 @@ Client-side, display-only HUD features, each behind its own `Enabled` config tog
   countdown: centered at (0.5, 0.72), below the food toast. Rested countdown: a child of Hud.m_statusEffectListRoot placed above the Resting icon's name label (owner: not center-screen, timer only, above the buff not beside it).
   Compass: top center of Hud.m_rootObject (8 px down, about 74 px tall), pushed below Hud.m_eventBar when
   that is up. It stays put for a boss bar (owner, 2026-11-10: they do not collide).
+  Its wind arrow (0.21.0; owner asked for a subtle always-on element that wakes when someone nearby steers a boat)
+  sits left of the heading. The game's own wind display shows only to the player steering (Hud.UpdateShipHud).
+  Ship facts:
+  - Wind is one value for the whole world: EnvMan.GetWindDir and GetWindIntensity. The exceptions are the
+    world's edge, and Moder's power, which points the wind along your ship.
+  - Ship.GetWindAngleFactor gives a sail no force within acos(0.8), 36.9 degrees, of heading into the wind,
+    and full force from 41.4 degrees. With the force direction counted, wind from behind gives about the
+    same push as wind from the side.
+  - Who steers is ShipControlls.GetUser: the player ID in the ship's ZDO, which every client sees.
+    HaveValidUser also wants that player inside the ship's trigger volume (Ship.m_players).
+  - Ship.GetLocalShip is the ship whose volume you are in. Sitting keeps you in it.
+  - Ship.Instances lists every enabled ship.
   Issue #1 ("the compass randomly stops showing up", 2026-10-29, against 0.15.1): cause NOT found.
   0.18.2 only makes it recover: `HudKit.FailFlag(3f, 3)` rebuilds it 3 s after an error. Checked and
   ruled out: `Player.GetPlayerName`/`IsDead` on a player being removed (both guard a null ZDO),

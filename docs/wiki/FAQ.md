@@ -70,6 +70,9 @@ Friends nearby always show. Friends far away show only if they have **Visible on
 **The compass shows no pins, and I got no bench pin.**
 On a world with the No Map modifier (or with your map turned off), the compass shows only your heading and friends in sight, and Bench Pins adds nothing: the world takes the map away on purpose. The day/night bar moves to the top right corner.
 
+**What is the small arrow left of the compass heading?**
+The wind: it points where the wind blows, and up is the way you are facing. It brightens while anyone within 50 m steers a ship, and a red line on the scale then marks the headings a sail can't use. It hides in dungeons. **Compass > Wind** in F7 shows it only while sailing, or turns it off.
+
 **The compass disappeared.**
 It hides with the map open, in menus, and with the game's HUD off (Ctrl+F3). If it goes at another time, it hit an error: since 0.18.2 it comes back within a few seconds, and the error is in your log file (see Reporting a problem).
 
