@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0
+
+- **Compass wind (new, on by default):** a small faint arrow left of the heading points where the wind blows, with up being the way you face. It's a little bigger in a strong wind. The wind is the same everywhere in the world, so you can check it from the dock before you set off.
+- While anyone within 50 m is steering a ship, you included, the arrow brightens and a red line on the compass scale marks the headings a sail can't use (within about 40 degrees of straight into the wind). Passengers see it too. Under **Compass > Wind** in F7: Always (the default), Sailing (only while a ship is steered near you) or Off, and **Wind Range** for how near counts.
+
 ## 0.20.1
 
 - New recipes: a brand-new character's first recipes now get dots. Before, everything it had picked up by the time you first opened a menu counted as seen.

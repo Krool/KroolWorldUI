@@ -1,6 +1,6 @@
 ![Krool World UI](https://raw.githubusercontent.com/Krool/KroolWorldUI/main/docs/banner.png)
 
-Quality-of-life HUD additions for Valheim: a stats window with your resistances and what adds to each stat, death and boss fight recaps, skill XP, carry weight, build materials, building support, crafting tabs, food and mead timers, a compass, a day/night bar, and a few countdowns the game doesn't show.
+Quality-of-life HUD additions for Valheim: a stats window with your resistances and what adds to each stat, death and boss fight recaps, skill XP, carry weight, build materials, building support, crafting tabs, food and mead timers, a compass with the wind, a day/night bar, and a few countdowns the game doesn't show.
 
 - No new items, mechanics or balance changes.
 - Every feature can be switched off or adjusted in game with **F7**, or from the pause menu.
@@ -13,7 +13,7 @@ All elements at once, using the F7 window's **Preview on HUD** setup view. In pl
 
 ![Preview on HUD: every element shown at once next to the F7 settings window](https://raw.githubusercontent.com/Krool/KroolWorldUI/main/docs/screenshots/preview-all.jpg)
 
-**Compass.** Your heading, friends and nearby map pins.
+**Compass.** Your heading, the wind, friends and nearby map pins.
 
 ![Compass turning from south to north](https://raw.githubusercontent.com/Krool/KroolWorldUI/main/docs/screenshots/compass.gif)
 
@@ -50,7 +50,7 @@ All elements at once, using the F7 window's **Preview on HUD** setup view. In pl
 | Food decay | Shows how much max health, stamina and eitr your food has lost as it wears off |
 | Food reminders | Running out, no food, and optionally "can eat again" (off by default) |
 | Buff reminders | A countdown when your Forsaken power or a mead has 30 seconds left |
-| Compass | Heading, friends, pins and pings at the top of the screen |
+| Compass | Heading, wind, friends, pins and pings at the top of the screen |
 | Buff icons | Buff icons at 90% size, wrapped before they reach the compass |
 | Day/night bar | Day and night above the minimap, with time to dusk or dawn |
 | Rested countdown | Seconds until Rested while you rest |
@@ -174,6 +174,8 @@ The same toast, for buffs: when your Forsaken power or a mead has 30 seconds lef
 A strip at the top center for calling out directions: "trolls at 210".
 
 - Heading in degrees under the center mark, optionally with the direction (212 SW).
+- A small faint arrow left of the heading points where the wind blows, with up being the way you face. It's a little bigger in a strong wind.
+- While anyone within 50 m is steering a ship (you included), the arrow brightens and a red line on the scale marks the headings a sail can't use: within about 40 degrees of straight into the wind. Show the arrow only then, or not at all, under **Wind**.
 - Shows 120 degrees by default.
 - Friends in their colors, with their names when you look at them or always. A friend behind you waits at the edge with an arrow.
 - Your map pins, bed, tombstone and bosses within 300 m, and map pings at any distance.
@@ -484,11 +486,13 @@ Generated from the mod's code, so it matches the F7 window.
 
 | Setting | Default | Range or choices | What it does |
 |---|---|---|---|
-| Enabled | On |  | A compass strip at the top of the screen: your heading, friends and nearby map pins. |
+| Enabled | On |  | A compass strip at the top of the screen: your heading, the wind, friends and nearby map pins. |
 | Heading | On |  | Your heading under the center mark, for call-outs. 0 is north, 90 east. |
 | Heading Direction | Off |  | Add the direction after the number: 212 SW. Used when Heading is on. |
 | Focus Info | On |  | The name of the marker you look at, beside the heading. |
 | Distance | Focused | Focused, All Markers, Off | Focused: the distance of the marker you look at. All Markers: a distance under every marker. Off: none. |
+| Wind | Always | Always, Sailing, Off | An arrow beside the heading that points where the wind blows; up is the way you face. While a ship near you is steered it brightens, and a line on the scale marks the headings a sail can't use. Always: faint the rest of the time. Sailing: only then. Off: none. |
+| Wind Range | 50 | 10 to 200 | How near a steered ship must be, in meters. The ship you are on always counts. Used when Wind is not Off. |
 | Friends | On |  | Other players, each in their own color. Far-away players show if they share their position on the map. |
 | Friend Names | Focused | Focused, Always, Off | Focused: a friend's name when you look at them. Always: under every friend. Off: none. Used when Friends is on. |
 | Pings | On |  | Map pings from you and your friends, at any distance. |
