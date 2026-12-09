@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.1
+
+- **Stats window with SeneaL UI:** the window now takes clicks, scrolling and hovers. Before, with SeneaL UI installed it showed up but everything went through to SeneaL's inventory behind it, whose tooltips popped up instead.
+- **Skill XP tiles:** the level number now sits on top of the right end of the XP bar, and the bar keeps its full width. Before, the bar was shortened to make room for the number beside it.
+
 ## 0.21.0
 
 - **Compass wind (new, on by default):** a small faint arrow left of the heading points where the wind blows, with up being the way you face. It's a little bigger in a strong wind. The wind is the same everywhere in the world, so you can check it from the dock before you set off.

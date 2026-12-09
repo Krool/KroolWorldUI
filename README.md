@@ -318,7 +318,7 @@ Generated from the mod's code, so it matches the F7 window.
 | Max Bars | 4 | 1 to 10 | Most skills shown at once, fewer if they do not fit. Past this the oldest is replaced. |
 | Hidden Skills |  |  | Skills never shown, separated by commas: Run, Jump, Sneak. Names as the game shows them, or English names, which work in every language. |
 | Tile Size | 64 | 40 to 128 | Tile width in HUD pixels. A tile is a third taller than wide. Used when Style is Tiles. |
-| Tile Level | On |  | The skill level beside the bar. Used when Style is Tiles. |
+| Tile Level | On |  | The skill level at the right end of the bar. Used when Style is Tiles. |
 | Labels | Name And Level | Name And Level, Icon Only | Name And Level: the skill name and level on the bar. Icon Only: just the icon and bar. Used when Style is Rows. |
 | Show Gain Text | On |  | The XP gained since the bar appeared, as a percent of a level. Used when Style is Rows and Labels is Name And Level. |
 | Bar Width | 220 | 100 to 500 | Row width in HUD pixels. Used when Style is Rows. |
@@ -624,6 +624,7 @@ Settings saved by an older version keep their values. Removed settings are ignor
 
 - Used in a modpack with EpicLoot, ExtraSlots, AdventureBackpacks, Quick Stack, MultiUserChest, PlantEverything and Warfare.
 - If something overlaps another mod's HUD, move it with the offsets in F7. Preview on HUD shows where things land.
+- With SeneaL UI, open the stats window with K (or the right stick click): SeneaL replaces the armor box the window's button sits on.
 - Too many XP popups while running or sneaking: set FloatingText to Level Up Only.
 - Updates keep your saved settings. Use Reset in F7 to take new defaults.
 
