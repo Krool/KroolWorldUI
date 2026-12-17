@@ -88,6 +88,8 @@ namespace KroolWorldUI
 
         private static readonly object PreviewButton = new object();
         private static readonly object CloseButton = new object();
+        private static readonly object FeedbackButton = new object();
+        private const string FeedbackUrl = "https://krool.github.io/feedback.html?for=kw-ui-valheim";
 
         private List<(string Name, List<ConfigEntryBase> Entries)> _sections;
 
@@ -420,6 +422,10 @@ namespace KroolWorldUI
                 _preview = preview;
             Track(PreviewButton, layout);
             GUI.enabled = true;
+            GUILayout.Space(P(8f));
+            if (GUILayout.Button(L10n.T("win_feedback"), _styles.Button, GUILayout.MinWidth(P(110f)), GUILayout.Height(P(34f))))
+                OpenFeedback();
+            Track(FeedbackButton, layout);
             GUILayout.FlexibleSpace();
             if (GUILayout.Button(L10n.Game("$menu_close", "Close"), _styles.Button, GUILayout.MinWidth(P(110f)), GUILayout.Height(P(34f))))
                 _closeRequested = true;
@@ -839,6 +845,11 @@ namespace KroolWorldUI
                     .FirstOrDefault(e => e.Definition.Key == "Enabled" && e.SettingType == typeof(bool));
                 body = enabled != null ? Describe(enabled) : "";
             }
+            else if (target == FeedbackButton)
+            {
+                title = L10n.T("win_feedback");
+                body = L10n.T("win_feedback_desc");
+            }
             else if (target == PreviewButton)
             {
                 title = L10n.T("win_preview");
@@ -870,10 +881,14 @@ namespace KroolWorldUI
         {
             var mouse = Event.current.mousePosition;
             if (!_listRect.Contains(mouse))
-                return _rowRects.TryGetValue(PreviewButton, out var pr) && pr.Contains(mouse) ? PreviewButton : null;
+                {
+                if (_rowRects.TryGetValue(PreviewButton, out var pr) && pr.Contains(mouse))
+                    return PreviewButton;
+                return _rowRects.TryGetValue(FeedbackButton, out var fr) && fr.Contains(mouse) ? FeedbackButton : null;
+            }
             var local = mouse - _listRect.position + _scroll;
             foreach (var kv in _rowRects)
-                if (kv.Key != PreviewButton && kv.Key != CloseButton && kv.Value.Contains(local))
+                if (kv.Key != PreviewButton && kv.Key != FeedbackButton && kv.Key != CloseButton && kv.Value.Contains(local))
                     return kv.Key;
             return null;
         }
@@ -929,7 +944,7 @@ namespace KroolWorldUI
             if (!_scrollToFocus || _focus == null || !_rowRects.TryGetValue(_focus, out var r))
                 return;
             _scrollToFocus = false;
-            if (_focus == PreviewButton || _focus == CloseButton)
+            if (_focus == PreviewButton || _focus == FeedbackButton || _focus == CloseButton)
                 return;
             float view = _listRect.height;
             float margin = P(RowHeight);
@@ -967,6 +982,8 @@ namespace KroolWorldUI
                 default:
                     if (_focus == PreviewButton && Player.m_localPlayer != null)
                         _preview = !_preview;
+                    else if (_focus == FeedbackButton)
+                        OpenFeedback();
                     else if (_focus == CloseButton)
                         _closeRequested = true;
                     break;
@@ -1199,6 +1216,13 @@ namespace KroolWorldUI
                 else _expanded.Remove(name);
             }
             General.ExpandedSections.Value = string.Join("|", _expanded.OrderBy(n => n));
+        }
+
+        /// <summary>Opens the feedback page in the player's browser. The mod sends nothing itself.</summary>
+        private static void OpenFeedback()
+        {
+            try { Application.OpenURL(FeedbackUrl); }
+            catch (System.Exception ex) { Plugin.Log.LogWarning("Could not open the feedback page: " + ex.Message); }
         }
 
         private void ResetAll(IEnumerable<ConfigEntryBase> entries)

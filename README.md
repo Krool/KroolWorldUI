@@ -628,6 +628,8 @@ Settings saved by an older version keep their values. Removed settings are ignor
 - Too many XP popups while running or sneaking: set FloatingText to Level Up Only.
 - Updates keep your saved settings. Use Reset in F7 to take new defaults.
 
+Feedback: **Send feedback** at the bottom of the F7 window opens a feedback page in your browser. The mod sends nothing itself.
+
 Source, issues and changelog: [github.com/Krool/KroolWorldUI](https://github.com/Krool/KroolWorldUI). MIT licensed.
 
 ## Building from source

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.0
+
+- **Send feedback:** a new button at the bottom of the F7 window (and the pause menu's Krool World UI window), next to Preview on HUD, opens the feedback page in your browser. Works with mouse, keyboard and controller (select it, press A). The mod sends nothing itself; it only opens the page, and the button is translated into every language the mod supports.
+
 ## 0.21.1
 
 - **Stats window with SeneaL UI:** the window now takes clicks, scrolling and hovers. Before, with SeneaL UI installed it showed up but everything went through to SeneaL's inventory behind it, whose tooltips popped up instead.
